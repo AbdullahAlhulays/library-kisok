@@ -14,14 +14,15 @@ export function normalize(text: string) {
 
 export function budgetOf(text: string) {
   const cap =
-    /(under|below|less than|cheaper than|at most|up to|no more than|within|budget(?: of)?|اقل من|تحت|بحدود|بحد اقصى|ما يتعدى|ميزانيتي|ما يزيد عن|حدي)\s*(?:sar\s*)?(\d+(?:\.\d+)?)/.exec(
+    /(under|below|less than|cheaper than|at most|up to|no more than|within|budget(?: of)?|اقل من|تحت|بحدود|بحد اقصى|ما يتعدى|ميزانيتي|ما يزيد عن|حدي)\s*(?:sar\s*)?(\d+(?:\.\d+)?)(?:\s*(?:sar|riyals?|ريال|ر\.س))?/.exec(
       text,
     );
-  const amount = cap?.[2] ?? /(\d+(?:\.\d+)?)\s*(?:sar|riyals?|ريال|ر\.س)/.exec(text)?.[1];
+  const currency = /(\d+(?:\.\d+)?)\s*(?:sar|riyals?|ريال|ر\.س)/.exec(text);
+  const amount = cap?.[2] ?? currency?.[1];
   if (!amount || Number(amount) > 99999999) return;
   const strict = cap && /^(under|below|less than|cheaper than|اقل من|تحت)$/.test(cap[1]);
   return {
-    phrase: cap?.[0] ?? /(\d+(?:\.\d+)?)\s*(?:sar|riyals?|ريال|ر\.س)/.exec(text)![0],
+    phrase: cap?.[0] ?? currency![0],
     max: Math.round(Number(amount) * 100) / 100 - (strict ? 0.01 : 0),
   };
 }

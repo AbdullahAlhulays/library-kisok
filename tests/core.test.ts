@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { hashPassword, verifyPassword } from "../lib/passwords";
-import { validateTool, executeTool, modelBook, type ToolResult } from "../lib/chat-tools";
+import { validateTool, executeTool, type ToolResult } from "../lib/chat-tools";
+import {modelBook} from "./legacy-tools";
 import { complete, type AssistantMessage, type ToolCall } from "../lib/deepseek";
 import { answerQuestion } from "./legacy-chat";
 import { emptyContext, remember } from "../lib/conversation";

@@ -93,7 +93,7 @@ const quantities = ["zero", "one", "two", "three", "four", "five", "six", "seven
 const filler = new Set(
   (
     "show find locate recommend suggest suggestion suggestions search tell me something about your library catalog any a an the of is are there can i want need have for please what where who how much many does do you on which shelf shelved available availability copies author wrote wrot publisher published printed released in buy borrow price sar books book titles title cost stock keep here sale sell get looking got could would like pick choose good reading read from next today my to only that written by with or less it isbn wanna confused i'm " +
-    "اريد ابغى ابغي ابي ابغا ودي احتاج تكفى لو سمحت بكم سعر وين فين القى القي الاقي احصل اقدر كتاب كتب الكتاب الكتب هل فيه في عندكم كم عندك متوفر متوفرة موجود موجودة وش ايش عندكو عن لي من رشح رشحلي اقترح تقترح تنصح تنصحني افضل ممكن عطيني اعطيني ابحث ورني وريني ابيك ابيها ابيهم وشو بالله شي بس نسخ نسخة للاستعارة للبيع للاستعاره للشراء استعير اشتري احب للقراءة حاليا الحين تصنيف اعرض عطني شو متاحة متاح متاحه تقدر شوية شوف تعطيني اللي للمدرسة بالانجليزي رخيص سعرها عليها للقراءة please kindly grab looking options choice copies left right now avalable"
+    "اريد ابغى ابغي ابي ابغا ودي احتاج تكفى لو سمحت بكم سعر وين فين القى القي الاقي احصل اقدر كتاب كتب بكتاب بكتب الكتاب الكتب بالكتب هل فيه في عندكم كم عندك متوفر متوفرة موجود موجودة وش ايش عندكو عن لي من رشح رشحلي اقترح تقترح تنصح تنصحني افضل ممكن عطيني اعطيني ابحث ورني وريني ابيك ابيها ابيهم وشو بالله شي بس نسخ نسخة للاستعارة للبيع للاستعاره للشراء استعير اشتري احب للقراءة حاليا الحين تصنيف اعرض عطني شو متاحة متاح متاحه تقدر شوية شوف تعطيني اللي للمدرسة بالانجليزي رخيص سعرها عليها للقراءة please kindly grab looking options choice copies left right now avalable"
   ).split(" "),
 );
 
@@ -210,7 +210,10 @@ export function offlinePlan(message: string, context: ConversationContext): Plan
     .join(" ");
   const query = Object.hasOwn(topics, words) ? topics[words] : words;
   filters.query = query;
-  if (/للاستعار|\bborrowable\b/.test(text)) filters.is_borrowable = true;
+  if (/للاستعار|\bborrowable\b/.test(text)) {
+    filters.is_borrowable = true;
+    filters.available_only = true;
+  }
   if (/للبيع|للشراء|اشتري|\bbuy\b/.test(text) && !filters.query) filters.is_sellable = true;
   return {
     intent: similar ? "similar" : recommend ? "recommend" : "books",

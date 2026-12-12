@@ -1,5 +1,5 @@
 import { rateLimit } from "@/lib/auth";
-import { conversation, remember } from "@/lib/conversation";
+import { conversation } from "@/lib/conversation";
 import { answerQuestion } from "@/lib/chat";
 import { acquireChatBudget } from "@/lib/chat-rate-limit";
 import { getBook } from "@/lib/books";
@@ -38,7 +38,6 @@ export async function POST(request: Request) {
       if (!book) throw new HttpError(404, "Book not found.");
       context.selectedId = id;
       const answer = `Thanks for selecting ${book.title}! Would you like help finding another book?`;
-      remember(context, `Selected book ID ${id}: ${book.title}`, answer);
       return Response.json({ answer, books: [book] });
     }
     if (typeof body.message !== "string" || !body.message.trim() || body.message.length > 500)

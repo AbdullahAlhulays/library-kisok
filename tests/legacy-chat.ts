@@ -1,10 +1,9 @@
 // Frozen orchestration harness for the original mocked protocol regression tests only.
 import "server-only";
+import {chatTools, modelBook} from "./legacy-tools";
 import { complete, type ChatMessage } from "../lib/deepseek";
 import {
-  chatTools,
   executeTool,
-  modelBook,
   validateTool,
   type ToolResult,
   type ValidatedTool,

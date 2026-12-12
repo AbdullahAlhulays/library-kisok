@@ -2,7 +2,7 @@ import { normalize, budgetOf, supplies } from "./search-language";
 import "server-only";
 import { complete } from "./deepseek";
 import { executeTool, type ToolResult, type ValidatedTool } from "./chat-tools";
-import { emptyContext, remember, type ConversationContext } from "./conversation";
+import { emptyContext, type ConversationContext } from "./conversation";
 import { interpret, offlinePlan, restricted, type Plan } from "./intent";
 import { findProducts } from "./products";
 import { database } from "./db";
@@ -88,7 +88,6 @@ export async function answerQuestion(
     products?: Product[],
     genres?: string[],
   ): ChatAnswer => {
-    if (source !== "guard") remember(context, message, answer);
     return { answer, books, products, genres, context, trace, source };
   };
   const redirect = () =>
@@ -216,7 +215,7 @@ export async function answerQuestion(
       }
     }
   }
-  if ((intent === "books" || intent==="recommend") && filters.query && !filters.title) {
+  if ((intent === "books" || intent === "recommend") && filters.query && !filters.title) {
     const genre = (await run({ name: "list_available_genres", args: {} })).genres?.find(
       (g) => g.toLowerCase() === filters.query?.toLowerCase(),
     );

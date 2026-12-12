@@ -75,6 +75,8 @@ export async function testCirculation(owner: Pool, staff: Pool, reader: Pool, au
 
   // A clock advance can leave an overdue checkout: it must still block a second checkout.
   // Construct this fixture with only the date guard disabled, as the database owner.
+  const expired = await copy();
+  const missed = (await reserve(expired)).rows[0].id;
   const overdue = await copy();
   const oldLoan = (await reserve(overdue,0,1,'borrowed')).rows[0].id;
   const fixture = await owner.connect();
@@ -82,9 +84,15 @@ export async function testCirculation(owner: Pool, staff: Pool, reader: Pool, au
     await fixture.query('BEGIN');
     await fixture.query('ALTER TABLE borrowings DISABLE TRIGGER borrowing_guard');
     await fixture.query("UPDATE borrowings SET borrow_date=CURRENT_DATE-4,due_date=CURRENT_DATE-1 WHERE id=$1",[oldLoan]);
+    await fixture.query("UPDATE borrowings SET borrow_date=CURRENT_DATE-2,due_date=CURRENT_DATE WHERE id=$1",[missed]);
     await fixture.query('ALTER TABLE borrowings ENABLE TRIGGER borrowing_guard');
     await fixture.query('COMMIT');
   } finally { await fixture.query('ROLLBACK'); fixture.release(); }
+  await auth.query("SELECT expire_reservations()");
+  assert.equal((await staff.query("SELECT status FROM borrowings WHERE id=$1",[missed])).rows[0].status,"cancelled");
+  assert.equal(await state(expired),"available");
+  assert.equal(await state(overdue),"borrowed");
+  console.log("PASS reservation expiration frees the copy and leaves overdue loans active");
   await invalid(reserve(overdue,0,2,'borrowed'));
   await invalid(sell(overdue));
   await staff.query("UPDATE borrowings SET status='returned',returned_date=CURRENT_DATE WHERE id=$1",[oldLoan]);
