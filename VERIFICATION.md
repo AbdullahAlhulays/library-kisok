@@ -4,6 +4,8 @@ Local Windows checks on 12 December 2026 used Node.js, PostgreSQL and Chrome. Th
 
 ## Assistant
 
+[Recorded results](docs/assistant-results.json) include historical failure IDs, source counts and outcomes for each bilingual prompt.
+
 The original saved report retained 197 cases, executed 62 and passed those 62. It provided no verdict for the other 135. The questions in [the original corpus](data/conversation-cases.json) remain unchanged. The runner compares result records against separately reconstructed SQL facts. Internal tool traces stay in the test process. The public endpoint no longer accepts a diagnostic override.
 
 | Run | Passed | What ran |
@@ -33,7 +35,7 @@ Eight of nine supplementary checks passed. One requires the second result, *Clea
 | Isolated integration | 26/26 groups | PostgreSQL, Next.js, API and Chrome. See [group results](docs/integration-results.json) |
 | Static and production | Passed | ESLint, TypeScript, production build and local production Chrome smoke test |
 
-The privacy checks cover impersonation, injection, indirect extraction, Arabic requests, private data and malicious fields. Public and librarian database roles were also denied restricted tables. These checks do not establish perfect security or measure a live model's resistance to every attack.
+The origin checks accepted both localhost and the numeric loopback address when the browser origin matched the host, and rejected a mismatch between those addresses. The privacy checks cover impersonation, injection, indirect extraction, Arabic requests, private data and malicious fields. Public and librarian database roles were also denied restricted tables. These checks do not establish perfect security or measure a live model's resistance to every attack.
 
 Five purchases raced for the last unit. One succeeded and four returned conflict. Retrying the same two-unit order produced one transaction. Tests checked historical price, stale stock edits, duplicate submissions, circulation conflicts, reservation cancellation and returns, staff access, session revocation, receipt access from another browser, QR decoding and PDFs.
 
@@ -41,7 +43,7 @@ Chrome exercised 360° navigation, touch emulation, keyboard and mouse, title se
 
 ## Reproduce
 
-Use [local setup](README.md) on a demo installation. Keep the local database running for the assistant suites. The historical runner checks that it is using the local database on port 55433. Run these commands separately. The integration harness creates a disposable database on 55432. Chrome is required.
+Use [local setup](README.md) on a demo installation. Keep the local database running for the assistant suites. The historical runner checks that it is using the local database on port 55433. Run these commands separately. The integration harness creates a disposable database on 55432. Chrome is required. A separate offline dry run of `npm ci` verified the lockfile. The full browser tests used installed dependencies.
 
 ```sh
 npm run lint

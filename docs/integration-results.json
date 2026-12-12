@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12T20:44:01.574Z",
+  "date": "2026-12-12T20:49:24.754Z",
   "passed": [
     "migration preserves existing copies and safely reruns; exactly 17 application tables",
     "circulation database rules, privacy and concurrent transactions",
@@ -20,7 +20,7 @@
     "account deactivation immediately revokes access",
     "logout invalidates server session",
     "direct chat validation, missing configuration and selection boundaries",
-    "cross-origin chat denied",
+    "cross-origin chat denied and matching loopback origin accepted",
     "real PostgreSQL tools: typo tolerance, combined filters, availability, exclusions and injection",
     "expanded mock catalog is idempotent and preserves existing records",
     "public inventory counts match base tables across all pages; expected returns use nearest active due date",

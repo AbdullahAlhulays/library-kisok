@@ -496,7 +496,16 @@ async function main() {
       body: JSON.stringify({ message: "hello" }),
     });
     assert.equal(csrfChat.status, 403);
-    check("cross-origin chat denied", () => {});
+    const loopback = base.replace("localhost", "127.0.0.1");
+    for (const origin of [loopback, base]) {
+      const response = await fetch(loopback + "/api/chat", {
+        method: "POST",
+        headers: { Origin: origin, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "hello" }),
+      });
+      assert.equal(response.status, origin === loopback ? 200 : 403);
+    }
+    check("cross-origin chat denied and matching loopback origin accepted", () => {});
     process.env.KIOSK_DATABASE_URL = env.KIOSK_DATABASE_URL;
     const { findBooks, getBook, catalogGenres, catalogCounts } = await import("../lib/books");
     const genres = await catalogGenres();

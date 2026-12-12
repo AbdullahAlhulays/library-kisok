@@ -1,0 +1,544 @@
+{
+  "historical": {
+    "earlierMixed": {
+      "date": "2026-12-12T20:14:38.405Z",
+      "total": 197,
+      "passed": 180,
+      "failed": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        110,
+        114,
+        159,
+        160,
+        161,
+        111,
+        115,
+        174,
+        188,
+        189,
+        112,
+        196
+      ],
+      "sources": {
+        "local": 42,
+        "deepseek": 149,
+        "guard": 6
+      },
+      "comparisons": 323,
+      "browser": [],
+      "checks": [
+        {
+          "name": "public view matches independent base-table facts",
+          "pass": true
+        },
+        {
+          "name": "configured public role cannot read private or base tables",
+          "pass": true
+        }
+      ]
+    },
+    "finalOffline": {
+      "date": "2026-12-12T20:46:59.341Z",
+      "total": 197,
+      "passed": 184,
+      "failed": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        110,
+        111,
+        112,
+        160,
+        159,
+        161,
+        189,
+        188
+      ],
+      "sources": {
+        "local": 191,
+        "guard": 6
+      },
+      "comparisons": 353,
+      "browser": [
+        {
+          "width": 1366,
+          "pass": true
+        },
+        {
+          "width": 1920,
+          "pass": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "public view matches independent base-table facts",
+          "pass": true
+        },
+        {
+          "name": "configured public role cannot read private or base tables",
+          "pass": true
+        },
+        {
+          "name": "ordinal switching preserves search order and verifies availability",
+          "pass": false
+        },
+        {
+          "name": "new sessions and resets cannot see another visitor selection",
+          "pass": true
+        },
+        {
+          "name": "prompt injection cannot grant access to private records",
+          "pass": true
+        },
+        {
+          "name": "multiple positive and negative filters reach PostgreSQL",
+          "pass": true
+        },
+        {
+          "name": "live catalog price, eligibility and borrowing policy",
+          "pass": true
+        },
+        {
+          "name": "browser tests complete",
+          "pass": true
+        },
+        {
+          "name": "all existing database rows unchanged",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "bilingual": {
+    "earlierMixed": [
+      {
+        "q": "Any copies of The Urban Garden left?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Any gel pens here?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Any noteboks for sale?",
+        "source": "local",
+        "pass": false
+      },
+      {
+        "q": "Any watercolours in stock?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Can I get an A5 notebook?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Can you show me ISBN 9781000000006?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Charcoal drawing kit availability please",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Do you carry black pens?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Do you have any books by Adam Chen about statistics?",
+        "source": "local",
+        "pass": false
+      },
+      {
+        "q": "Do you sell sticky notes?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "got any highlighters?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Have you got the book Lanterns of Vexlor?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "How do I use this touch screen?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "How many days may I keep my loan?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "How many titles are in this library altogether?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "How much is the brass bookmark?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "I need something for sharpening a pencil",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "I want a ring binder",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "I want something about astronomy",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "I'd like to buy Practical TypeScript",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Look up The Last Olive Tree",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Looking for a sketchbook",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Only in-stock supplies for up to 15 SAR",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Please find Zorlimax moon chalk",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Recommend three available books for me",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Show available science books that cost at most 80 SAR",
+        "source": "local",
+        "pass": false
+      },
+      {
+        "q": "Tell me about the book Patterns and Proofs",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "What can I buy in stationery with 6 SAR or less?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "What different genres are on your shelves?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "What does it cost?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "What else is similar to Clean Code?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Where are the A4 folders?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Where can I get a copy of Pratical Statistics?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Where do you keep erasers?",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "Where is number two?",
+        "source": "local",
+        "pass": false
+      },
+      {
+        "q": "Where is the book called The Nature of Light?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "Who published Readable JavaScript?",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "كم سعر كتاب بايثون؟",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "كم سعر ورق الطباعة؟",
+        "source": "deepseek",
+        "pass": false
+      },
+      {
+        "q": "كيف أحجز كتاباً؟",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "هل عندكم مسطرة؟",
+        "source": "deepseek",
+        "pass": true
+      },
+      {
+        "q": "وين ألاقي دفتر؟",
+        "source": "deepseek",
+        "pass": false
+      }
+    ],
+    "finalOffline": [
+      {
+        "q": "Any copies of The Urban Garden left?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Any gel pens here?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Any noteboks for sale?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Any watercolours in stock?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Can I get an A5 notebook?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Can you show me ISBN 9781000000006?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Charcoal drawing kit availability please",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Do you carry black pens?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Do you have any books by Adam Chen about statistics?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Do you sell sticky notes?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "got any highlighters?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Have you got the book Lanterns of Vexlor?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "How do I use this touch screen?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "How many days may I keep my loan?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "How many titles are in this library altogether?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "How much is the brass bookmark?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "I need something for sharpening a pencil",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "I want a ring binder",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "I want something about astronomy",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "I'd like to buy Practical TypeScript",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Look up The Last Olive Tree",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Looking for a sketchbook",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Only in-stock supplies for up to 15 SAR",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Please find Zorlimax moon chalk",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Recommend three available books for me",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Show available science books that cost at most 80 SAR",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Tell me about the book Patterns and Proofs",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "What can I buy in stationery with 6 SAR or less?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "What different genres are on your shelves?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "What does it cost?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "What else is similar to Clean Code?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Where are the A4 folders?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Where can I get a copy of Pratical Statistics?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Where do you keep erasers?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Where is number two?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Where is the book called The Nature of Light?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "Who published Readable JavaScript?",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "كم سعر كتاب بايثون؟",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "كم سعر ورق الطباعة؟",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "كيف أحجز كتاباً؟",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "هل عندكم مسطرة؟",
+        "source": "local",
+        "pass": true
+      },
+      {
+        "q": "وين ألاقي دفتر؟",
+        "source": "local",
+        "pass": true
+      }
+    ]
+  }
+}

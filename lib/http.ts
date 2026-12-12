@@ -44,7 +44,10 @@ export function fail(error: unknown) {
   );
 }
 export function sameOrigin(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin)
+  // Next.js can normalize loopback IPs to localhost in request.url.
+  const host = request.headers.get("host");
+  const protocol = new URL(request.url).protocol;
+  if (!host || request.headers.get("origin") !== `${protocol}//${host}`)
     throw new HttpError(403, "A same-origin request is required.");
 }
 export async function jsonBody(
