@@ -1,49 +1,54 @@
-# Folio Dune verification
+# Verification | 13 December 2026
 
-Local Windows checks on 12 December 2026 used Node.js, PostgreSQL and Chrome. The desktop screenshots show demo inventory. The [staff screenshot](docs/dashboard.png) includes a temporary product created by the test. The [Arabic assistant](docs/assistant.png) and [mobile studio](docs/studio-mobile.png) also show fictional data.
+The release runs locally on Windows with Node.js 24, PostgreSQL and Chrome. The results below distinguish unseen questions from retests, mocked checks from live services, and the original rubric from its corrected counterpart. See [assistant results](docs/assistant-results.json) and [integration groups](docs/integration-results.json).
 
 ## Assistant
 
-[Recorded results](docs/assistant-results.json) include historical failure IDs, source counts and outcomes for each bilingual prompt.
-
-The original saved report retained 197 cases, executed 62 and passed those 62. It provided no verdict for the other 135. The questions in [the original corpus](data/conversation-cases.json) remain unchanged. The runner compares result records against separately reconstructed SQL facts. Internal tool traces stay in the test process. The public endpoint no longer accepts a diagnostic override.
-
-| Run | Passed | What ran |
+| Offline run | Result | What the score means |
 | --- | ---: | --- |
-| Early provider-enabled historical replay | 114/197 | 191 interpreted by DeepSeek, six handled by the guard |
-| Best recorded provider-enabled replay | 180/197 (91.37%) | 149 DeepSeek, 42 fallback, six guard. 323 record comparisons |
-| Final offline historical replay | 184/197 (93.40%) | 191 local, six guard. 353 record comparisons |
-| New bilingual questions, initial provider-enabled run | 26/42 (61.90%) | 26/38 interpreted by DeepSeek, 0/4 local |
-| New bilingual questions, final offline run | 42/42 | Local interpretation, actual public views and separate SQL assertions |
-| Catalog sweep, final offline run | 168/168 | Two prompts per title and product, checked against base tables |
+| New field questions, first run | **57/60 (95%)** | First exposure after committing the assistant at `cf198dc` |
+| Same field questions after repairs | **60/60** | Regression run, also passed on a fresh database |
+| Corrected historical replay | **197/197** | Same questions with current policy and catalog expectations, plus 9/9 supplementary checks |
+| Original historical replay | **184/197 (93.40%)** | Original expectations preserved, plus 8/9 supplementary checks |
+| Earlier bilingual regression suite | **42/42** | Database-backed customer questions |
+| Full catalog sweep | **168/168** | Two prompts per title and product checked against base records |
 
-The **95% independently evaluated functional target remains unverified**. The new tests were developed alongside the implementation. The catalog sweep is narrow and repetitive. Keep it separate from broad conversational evaluation. No independent reviewer or final live run has assessed this version. DeepSeek returned HTTP 402 with insufficient balance. The provider-enabled results predate the last changes.
+The [field suite](scripts/field-evaluation.ts) uses separate staff-side reads of fictional products, authors, publishers, stock, copies and shelves. The assistant only receives the question and public conversation context. Grading includes Saudi Arabic, English, spelling errors, unavailable products, ambiguous references, follow-ups, combined prices and quantity requests. The suite was authored as part of this review. It has no independent human rating. Its first run met the numerical target. The retest should not be presented as unseen accuracy.
 
-Earlier failures involved mixing up a new title and a follow-up, incomplete expected-return fields in the verifier, product names interpreted as books, model timeouts and ambiguous terms such as “notebook”. The current code validates the proposed intent, looks up explicit titles, runs constrained searches and builds answers from database values. The final sweep found and corrected three title collisions involving words that also indicate a product or author.
+Three first-run failures involved a joined Arabic preposition, unavailable copies included in a borrowing search and a currency word left in the topic after parsing a price. The changes normalize those terms and apply availability to borrowing searches. Individual first and final outcomes are included in the results file.
 
-The full historical command exits with a failure. Ten expectations require a specific off-topic joke (82–86, 159–161 and 188–189). The kiosk redirects visitors to supported services. Three more (110–112) expect a single Python result. The catalog contains both *Python Programming* and *The Python Workshop*. The assistant follows the requested second book. The earlier mixed run also missed 114, 115, 174 and 196.
+Both 197-case runs used 191 local interpretations, six guard responses and 353 record comparisons. The [original questions](data/conversation-cases.json) are unchanged. The original command still exits nonzero.
 
-Eight of nine supplementary checks passed. One requires the second result, *Clean Code*, to be available. The local database had zero available copies and the assistant withheld its card when asked to show it only if available. Both browser widths passed. The final comparison found no changes to business records. An earlier catalog request expired a past-due demonstration reservation through the normal application sweep.
+- Cases 82–86, 159–161 and 188–189 expect a specific dismissive joke. Corrected grading requires a library redirect, no unrelated cards and no legacy joke.
+- Cases 110–112 expect a single Python title. Two exist. Corrected grading verifies the ordered results from case 109 and checks the second title's author, availability and location against the database.
+- The extra ordinal check assumes *Clean Code* is available. The local fixture had zero available copies. Corrected grading requires the unavailable explanation, suppression of the card on an availability-only request and a fresh check of the selected book on the next turn.
 
-## Privacy and application checks
+The earliest saved report retained 197 questions and executed 62. An earlier provider-enabled replay reached 180/197 with 149 DeepSeek responses, 42 fallbacks and six guards. Four additional misses involved a requested publisher, a genre follow-up, an opinion about a named book and a misspelled title. They passed offline. The earlier provider-enabled bilingual run scored 26/42. The provider returned HTTP 402 during earlier testing and its current balance check returned unavailable. No credits were purchased. Live-model quality on this release is unverified.
 
-| Suite | Result | Coverage |
-| --- | ---: | --- |
-| Unit | 79/79 | Original tests including the mocked legacy chat protocol, plus 30 privacy tests |
-| Focused privacy cases | 38/38 | 18 guarded requests with a provider spy, 12 rejected plans, eight HTTP requests against the running app. Counts overlap other suites |
-| Seed | 1/1 | Seed consistency |
-| Isolated integration | 26/26 groups | PostgreSQL, Next.js, API and Chrome. See [group results](docs/integration-results.json) |
-| Static and production | Passed | ESLint, TypeScript, production build and local production Chrome smoke test |
+## Security, privacy and operations
 
-The origin checks accepted both localhost and the numeric loopback address when the browser origin matched the host, and rejected a mismatch between those addresses. The privacy checks cover impersonation, injection, indirect extraction, Arabic requests, private data and malicious fields. Public and librarian database roles were also denied restricted tables. These checks do not establish perfect security or measure a live model's resistance to every attack.
+| Check | Measured result |
+| --- | --- |
+| Focused privacy suite | 48/48 comprising 28 restricted prompts with a provider spy, 12 rejected model plans and eight real HTTP privacy checks |
+| Unit tests | 89/89 including privacy checks and the isolated historical mock protocol |
+| Seed | 1/1 covering fresh and partially populated fixtures |
+| Isolated application integration | 27/27 groups on actual PostgreSQL, Next.js and Chrome |
+| Engineering checks | TypeScript, ESLint and production build passed |
+| Dependencies | Two transitive updates. Clean npm installation audited 420 packages and found zero known vulnerabilities. npm warned about the support status of ESLint 9 |
+| Fresh installation | Installed from the lockfile, initialized a separate cluster, repeated migrations, provisioned staff and built the application |
+| Restart and outage | Staff session persisted across a server restart. During database downtime the products API returned a generic 503. Staff access and all 18 products were available after PostgreSQL restarted |
 
-Five purchases raced for the last unit. One succeeded and four returned conflict. Retrying the same two-unit order produced one transaction. Tests checked historical price, stale stock edits, duplicate submissions, circulation conflicts, reservation cancellation and returns, staff access, session revocation, receipt access from another browser, QR decoding and PDFs.
+Counts overlap. These results cover the tested cases and do not constitute a penetration test or a guarantee of perfect security.
 
-Chrome exercised 360° navigation, touch emulation, keyboard and mouse, title selection, search, no-WebGL fallback, purchases, borrowing, mobile receipts, login and product editing. The book checkout test uses a simulated assistant response to select a card. Database and checkout calls are real. Reservation and return coverage includes API tests. The production smoke test opened the room, studio and mobile assistant and checked the staff redirect. Physical touchscreen hardware, other browser engines, a formal accessibility audit and sustained load were outside this run.
+Chrome tests covered manual reset, discarded drafts, idle timeout using a controlled browser clock, a failed reset followed by retry, Back navigation, rejection of an old chat cookie and rejection of both original and replayed checkout cookies after exit. The ordinary page address contains no reference. The shared-device setting blocks downloads through the screen and PDF endpoint. The personal-device configuration was tested separately for QR decoding, printing and PDF generation. Device management is still needed for operating-system print destinations, password managers and browser history.
+
+Five purchases competed for the last retail unit. One succeeded and four received conflict responses. A duplicate two-unit order produced one transaction. Tests exercised stock and price changes, six circulation races, expiration of a missed reservation, continued blocking by an overdue loan, cancellation, returns, role restrictions, account deactivation and logout.
+
+The room recorded 102 draw calls in the measured scene and zero new frames in its idle sample. Header layout checks passed at widths of 320, 390, 768, 1024 and 1440 pixels. Chrome covered touch emulation, keyboard, mouse, WebGL fallback, shelf navigation, product filters, loading failure and retry, form editing, payment choices, purchasing, borrowing and the staff desk. The book-checkout card selection used a simulated assistant response. Separate chat checks exercised the actual assistant. Some staff workflows were tested through APIs. Physical kiosk hardware, every browser and form combination, sustained load and formal accessibility certification remain unverified.
 
 ## Reproduce
 
-Use [local setup](README.md) on a demo installation. Keep the local database running for the assistant suites. The historical runner checks that it is using the local database on port 55433. Run these commands separately. The integration harness creates a disposable database on 55432. Chrome is required. A separate offline dry run of `npm ci` verified the lockfile. The full browser tests used installed dependencies.
+Use [local setup](README.md) with fictional data and Chrome. Keep PostgreSQL running for the assistant commands. Run commands separately. Integration and seed tests create isolated databases on ports 55432 and 55434.
 
 ```sh
 npm run lint
@@ -52,13 +57,15 @@ npm test
 npm run test:seed
 npm run test:integration
 npm run test:catalog
+npm run test:field
 npm run test:acceptance -- --offline
+npm run test:corrected
 npm run test:e2e -- --offline
 npm run build
 ```
 
-For provider-enabled checks, configure the server credential and run `npm run test:history` and `npm run test:acceptance`. These calls may incur charges. Inspect source counts because a provider failure triggers fallback. Raw reports and local data stay outside Git.
+The original replay has the expected failures above. Raw reports are local and excluded from Git. Provider-enabled commands `npm run test:history` and `npm run test:acceptance` require a configured key and can incur charges.
 
-## Demonstration limits
+## Scope
 
-Payments are simulated. The checkout handles a single copy or a quantity of a single product. Guest contact details do not verify identity. The interface is in English and the assistant supports Arabic and English. The fallback has limited vocabulary and can misinterpret complex questions. Short chat context is held in one Node process for up to 15 minutes and is lost on restart. PostgreSQL retains staff sessions and request counters. Receipt PDFs require Chrome. No external deployment was tested.
+Payments are simulated. A checkout handles a copy or a quantity of one product. Guest contact details do not verify identity. The surrounding interface is English. The assistant supports English and Arabic, with limited understanding of unfamiliar phrases. Its short-lived search context is process-local. Staff credentials, server sessions and request counters use PostgreSQL. No hosted deployment was performed.

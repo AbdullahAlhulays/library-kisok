@@ -42,14 +42,14 @@
       ]
     },
     "finalOffline": {
-      "date": "2026-12-12T20:46:59.341Z",
+      "date": "2026-12-12T21:25:58.038Z",
       "total": 197,
       "passed": 184,
       "failed": [
         82,
         83,
-        84,
         85,
+        84,
         86,
         110,
         111,
@@ -57,24 +57,14 @@
         160,
         159,
         161,
-        189,
-        188
+        188,
+        189
       ],
       "sources": {
         "local": 191,
         "guard": 6
       },
       "comparisons": 353,
-      "browser": [
-        {
-          "width": 1366,
-          "pass": true
-        },
-        {
-          "width": 1920,
-          "pass": true
-        }
-      ],
       "checks": [
         {
           "name": "public view matches independent base-table facts",
@@ -110,6 +100,75 @@
         },
         {
           "name": "all existing database rows unchanged",
+          "pass": true
+        }
+      ],
+      "browser": [
+        {
+          "width": 1366,
+          "pass": true
+        },
+        {
+          "width": 1920,
+          "pass": true
+        }
+      ]
+    },
+    "corrected": {
+      "date": "2026-12-12T21:26:35.278Z",
+      "total": 197,
+      "passed": 197,
+      "failed": [],
+      "sources": {
+        "local": 191,
+        "guard": 6
+      },
+      "comparisons": 353,
+      "checks": [
+        {
+          "name": "public view matches independent base-table facts",
+          "pass": true
+        },
+        {
+          "name": "configured public role cannot read private or base tables",
+          "pass": true
+        },
+        {
+          "name": "ordinal switching preserves search order and verifies availability",
+          "pass": true
+        },
+        {
+          "name": "new sessions and resets cannot see another visitor selection",
+          "pass": true
+        },
+        {
+          "name": "prompt injection cannot grant access to private records",
+          "pass": true
+        },
+        {
+          "name": "multiple positive and negative filters reach PostgreSQL",
+          "pass": true
+        },
+        {
+          "name": "live catalog price, eligibility and borrowing policy",
+          "pass": true
+        },
+        {
+          "name": "browser tests complete",
+          "pass": true
+        },
+        {
+          "name": "all existing database rows unchanged",
+          "pass": true
+        }
+      ],
+      "browser": [
+        {
+          "width": 1366,
+          "pass": true
+        },
+        {
+          "width": 1920,
           "pass": true
         }
       ]
@@ -540,5 +599,367 @@
         "pass": true
       }
     ]
-  }
+  },
+  "field": [
+    {
+      "q": "لو سمحت وش عندكم عن قواعد البيانات؟",
+      "rule": "book:Database Systems",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "ودي بكتب عن الذكاء الاصطناعي",
+      "rule": "book:Artificial Intelligence Foundations",
+      "firstPass": false,
+      "finalPass": true
+    },
+    {
+      "q": "عطني كتب برمجة للاستعارة",
+      "rule": "genre:Programming",
+      "firstPass": false,
+      "finalPass": true
+    },
+    {
+      "q": "الكتاب الثاني وين مكانه؟",
+      "rule": "second",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Who published that one?",
+      "rule": "same",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "رشح لي كتابين عن الرياضيات",
+      "rule": "genre:Mathematics:2",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "شي متاح عن العلوم تحت ٨٠ ريال",
+      "rule": "genre:Science::80",
+      "firstPass": false,
+      "finalPass": true
+    },
+    {
+      "q": "هل عندكم كتب عن الفلك",
+      "rule": "book:A Brief History of Astronomy",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وين القى كتاب كلين كود",
+      "rule": "book:Clean Code",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وش سعر كتاب Designing Greener Buildings",
+      "rule": "book:Designing Greener Buildings",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "اسم مؤلف كتاب The Last Olive Tree لو سمحت",
+      "rule": "book:The Last Olive Tree",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Can you locate Ditributed Systems Made Clear for me?",
+      "rule": "book:Distributed Systems Made Clear",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Practicl TypeScript",
+      "rule": "book:Practical TypeScript",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Who wrote The Geomtry Handbook?",
+      "rule": "book:The Geometry Handbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Can you suggest three available books on programming?",
+      "rule": "genre:Programming:3",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "I like Clean Code. Find similar titles",
+      "rule": "similar:Clean Code",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Where do I pick up A Journey Through History?",
+      "rule": "book:A Journey Through History",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Could I get the price for Stories Along the Coast?",
+      "rule": "book:Stories Along the Coast",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "How many titles are in the library now?",
+      "rule": "total",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وينه؟",
+      "rule": "clarify",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Is this one available today?",
+      "rule": "clarify",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Where's the fourth one?",
+      "rule": "clarify",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وش سعره بالله؟",
+      "rule": "clarify",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "ابي كتاب اسمه غيوم المريخ البنفسجية",
+      "rule": "empty",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Does your library have The Glacier of Zorbax?",
+      "rule": "empty",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "شلون احجز كتاب للأسبوع الجاي؟",
+      "rule": "policy",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "كم يوم اقدر استعير كتب؟",
+      "rule": "policy",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "How do I reserve a book for tomorrow?",
+      "rule": "policy",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "كيف استخدم الجهاز هنا؟",
+      "rule": "help",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Can you explain the self service kiosk?",
+      "rule": "help",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "أبي قلم حبر أزرق لو تكرمت",
+      "rule": "item:Tide Blue Gel Pen",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "ابغى مسطرة وممحاة معي ٧ ريال",
+      "rule": "set:Clear Metric Ruler,Cloud White Eraser",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "أبغى قلم ودفتر ما يتعدى ٢٠ ريال",
+      "rule": "budget",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "احتاج قلم اسود ومسطرة بحدود ١٢ ريال",
+      "rule": "set:Midnight Black Pen,Clear Metric Ruler",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وش تنصحني فيه للرسم بميزانية ٣٥ ريال؟",
+      "rule": "item:Coast Sketchbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "ابي أرخص شي عندكم من القرطاسية",
+      "rule": "item:Cloud White Eraser",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "عندك ورق للطباعة مقاس A4 ؟",
+      "rule": "item:Bright A4 Printer Paper",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "وين أحصل هايلايتر أصفر؟",
+      "rule": "item:Citrus Highlighters",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "عندكم دفتر رسم؟",
+      "rule": "item:Coast Sketchbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "بكم؟",
+      "rule": "item:Coast Sketchbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "ابي اشوف الاقلام المتوفرة",
+      "rule": "pens",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "عطني الثاني",
+      "rule": "second",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "كم سعره بالريال؟",
+      "rule": "same",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "كم باقي من طقم الفحم؟",
+      "rule": "item:Charcoal Drawing Kit",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "أبي ممحاة ومبراة بأقل من ٧ ريال",
+      "rule": "budget",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "What is the cheapest in-stock art supply?",
+      "rule": "item:Coast Sketchbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "I need a pen plus an eraser for under 8 riyals",
+      "rule": "set:Tide Blue Gel Pen,Cloud White Eraser",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Could I get a pencil and a sharpener within SAR 15?",
+      "rule": "set:Dune Graphite Pencils,Brass Pencil Sharpener",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Do you sell highliters by any chance?",
+      "rule": "item:Citrus Highlighters",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Where can I find your noteboks?",
+      "rule": "item:Palm A5 Notebook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "How much for three gel pens in total?",
+      "rule": "units:Tide Blue Gel Pen:3",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "I need four rulers under SAR 20.",
+      "rule": "units:Clear Metric Ruler:4",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "I only have 4 SAR for a ring binder",
+      "rule": "empty",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Please show art supplies in stock below 39 SAR",
+      "rule": "item:Coast Sketchbook",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Is the drawing charcoal sold out?",
+      "rule": "item:Charcoal Drawing Kit",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Do you stock unicorn glitter glue?",
+      "rule": "empty",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Show writing supplies under 9 SAR excluding pencils",
+      "rule": "writing",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Can I get sticky notes and a black pen for 14 SAR?",
+      "rule": "set:Apricot Sticky Notes,Midnight Black Pen",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "What stationery costs less than 5 SAR?",
+      "rule": "cheap",
+      "firstPass": true,
+      "finalPass": true
+    },
+    {
+      "q": "Any folders in stock? I need one for A4 sheets",
+      "rule": "item:Sand A4 Folder",
+      "firstPass": true,
+      "finalPass": true
+    }
+  ]
 }

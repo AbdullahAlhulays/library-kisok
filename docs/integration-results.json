@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12T20:49:24.754Z",
+  "date": "2026-12-12T21:33:26.684Z",
   "passed": [
     "migration preserves existing copies and safely reruns; exactly 17 application tables",
     "circulation database rules, privacy and concurrent transactions",
@@ -24,6 +24,7 @@
     "real PostgreSQL tools: typo tolerance, combined filters, availability, exclusions and injection",
     "expanded mock catalog is idempotent and preserves existing records",
     "public inventory counts match base tables across all pages; expected returns use nearest active due date",
+    "shared kiosk reset, old chat cookie, inactivity, failed reset retry and Back navigation",
     "retail inventory, checkout, privacy, dashboard and mobile studio",
     "immersive room, real catalog, camera controls, accessible details, performance and WebGL fallback",
     "complete checkout workflows, database updates, duplicates, authorization, QR, PDF and browser receipts"

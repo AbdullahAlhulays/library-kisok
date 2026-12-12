@@ -6,10 +6,10 @@
 
 ## A three-minute walkthrough
 
-1. Open the reading room. Drag to rotate, use the arrow controls or open **Find a book**. The room displays each currently available title once. Thousands of pixels of shelf art come from reusable geometry and locally generated covers. The list still works without 3D.
+1. Open the reading room. Drag to rotate, use the arrow controls or open **Find a book**. The room displays each currently available title once. The room reuses geometry and generates book covers locally. The list still works without 3D.
 2. Ask “Where is Python Programming?” and compare the answer to the shelf details. A title is the catalog description. A copy is a single object on a shelf. One title can have several copies, each with a different status.
 3. Choose **Borrow** for one to three days. A future start creates a reservation. The return day is exclusive, so a later reservation can begin on that date. Staff check out reserved copies, cancel reservations and record returns. A missed reservation is cancelled once its due date arrives, on the next catalog, circulation-management or checkout request after the 30-second sweep interval. Loans stay borrowed until returned.
-4. Open **Stationery**, pick a notebook and set a quantity. Use fictional contact details, select a simulated payment method and confirm. Download a private PDF or print it. Return to the library to clear the receipt cookie. The receipt screen also starts a two-minute timer. The QR code contains only a reference.
+4. Open **Stationery**, pick a notebook and set a quantity. Use fictional contact details, select a simulated payment method and confirm. Print the receipt or download a PDF on a personal device. Use **Return to Library** to revoke access. The receipt screen also starts a two-minute timer. The QR code contains only a reference.
 5. Sign into **Staff Login** and search Products and Product Sales. Show how reducing the stock and retaining a record of what the customer paid are separate responsibilities.
 
 ## Where the data goes
@@ -20,7 +20,9 @@ For a book, the function locks an eligible copy. Constraints reject overlapping 
 
 The request UUID identifies one confirmation. A transaction lock serializes retries across book and product checkout. An identical retry from the same session gets the original reference. Changed details or a different session cause a conflict. Two intentionally different UUIDs are separate orders. Editing inventory also checks the previously displayed stock to avoid overwriting a recent sale.
 
-A phone number links a guest to an existing customer record. It never authorizes viewing that profile. The receipt uses details submitted for that transaction. The server checks both the reference and the cookie hash for HTML and PDF access, with a one-hour database limit.
+A phone number links a guest to an existing customer record. It never authorizes viewing that profile. The receipt uses details submitted for that transaction. The server checks the reference, cookie hash, active checkout session and receipt age on each request. A receipt is accessible through the app for at most two minutes. The screen uses `/receipts/current` so the transaction reference stays out of browser navigation history.
+
+**End visit** clears the chat context, revokes the checkout token in PostgreSQL and discards pending form data and retry keys. Two minutes of inactivity trigger the same reset. The receipt has an absolute two-minute timer. If the network is down, a cover hides the screen and retries. A blocked reset stays blocked until the server responds. **New chat** clears just the conversation.
 
 ## Database map
 
@@ -69,12 +71,12 @@ erDiagram
 | user_accounts | Staff authentication, salted scrypt hashes, active state and current session hash |
 | invoices | Confidential purchases from publishers |
 | invoice_items | Books, quantities and acquisition costs for each invoice |
-| request_limits | Expiring counters shared across restarts, separate from business records |
+| request_limits | Rate counters and temporary checkout token hashes that expire automatically |
 
-The original 14 tables remain. The two retail tables use normal foreign keys. The seventeenth table stores operational counters. The existing book receipt JSON is a historical snapshot. Relationships remain in columns. A supply location is a label such as Studio B1, so a pen requires neither a book copy nor a lending record.
+The original 14 tables remain. The two retail tables use normal foreign keys. The seventeenth table holds short-lived operational entries. The existing book receipt JSON is a historical snapshot. Relationships remain in columns. A supply location is a label such as Studio B1, so a pen requires neither a book copy nor a lending record.
 
 ## Who can do what
 
 Visitors can search public catalog views and confirm their own checkout. A librarian manages the catalog, author links, shelves, stock, clients and circulation. Both staff roles can record book sales and inspect transactions. Product sales originate at checkout. Admins alone manage employees, accounts, role assignments and confidential publisher invoices. The API rechecks each active staff session, then uses the matching database role. A new login replaces the previous session on that account.
 
-DeepSeek receives a question and limited public context. It proposes a structured intent. The server checks the allowed fields, ranges and types. Prices, stock, shelf positions and titles come from fixed parameterized queries using the public reader. Customer text and model output cannot choose SQL, modify stock or fetch a staff record. The server writes the answer from retrieved rows and known policy text. When the provider fails, local search uses catalog names, PostgreSQL similarity, simple language rules and a small Arabic vocabulary. Complex phrasing is a limitation.
+DeepSeek receives a question and limited public context. It proposes a structured intent. The server checks the allowed fields, ranges and types. Prices, stock, shelf positions and titles come from fixed parameterized queries using the public reader. Customer text and model output cannot choose SQL, modify stock or fetch a staff record. The server writes the answer from retrieved rows and known policy text. When the provider fails, local search uses catalog names, PostgreSQL similarity, simple language rules and Arabic and Saudi vocabulary, budget rules and quantity checks. Complex phrasing is a limitation.
