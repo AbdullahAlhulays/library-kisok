@@ -2,7 +2,7 @@ import { HttpError, positiveId } from "./http";
 import { paymentMethods } from "./checkout-types";
 
 export function validateCheckout(body: Record<string, unknown>) {
-  const allowed = ["type", "book_id", "full_name", "email", "phone", "address", "quoted_price", "payment_method", "borrow_date", "due_date", "request_id"];
+  const allowed = ["type", "product_id","quantity","book_id", "full_name", "email", "phone", "address", "quoted_price", "payment_method", "borrow_date", "due_date", "request_id"];
   if (Object.keys(body).some(key => !allowed.includes(key))) throw new HttpError(400, "Unknown checkout field.");
   const text = (key: string, max: number) => {
     const value = body[key];
@@ -24,7 +24,13 @@ export function validateCheckout(body: Record<string, unknown>) {
   if (!/^\+[1-9][0-9]{7,14}$/.test(phone)) throw new HttpError(400, "Enter a Saudi mobile number starting with 05, or an international number starting with +.");
   const request_id = text("request_id", 36);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request_id)) throw new HttpError(400, "Invalid checkout key.");
-  const data = { type, book_id: positiveId(body.book_id), first_name, last_name, email, phone, address: text("address", 500) };
+  const retail = body.product_id !== undefined;
+  if (retail && (type !== "purchase" || body.book_id !== undefined || typeof body.quantity !== "number" ||
+      !Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 99))
+    throw new HttpError(400, "Choose one product and a quantity from 1 to 99.");
+  if (!retail && body.quantity !== undefined) throw new HttpError(400, "Check out one book at a time.");
+  const item = retail ? { product_id: positiveId(body.product_id), quantity:body.quantity } : {book_id:positiveId(body.book_id)};
+  const data = { type, ...item, first_name, last_name, email, phone, address: text("address", 500) };
   if (type === "purchase") {
     const payment_method = text("payment_method", 20);
     if (!Object.hasOwn(paymentMethods, payment_method)) throw new HttpError(400, "Choose a simulated payment method.");

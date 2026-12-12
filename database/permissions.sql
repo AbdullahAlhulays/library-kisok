@@ -53,4 +53,35 @@ GRANT EXECUTE ON FUNCTION complete_checkout(jsonb,uuid,text,text),checkout_recei
 -- pg_trgm routines are needed to query the public view.
 GRANT EXECUTE ON FUNCTION similarity(text,text),word_similarity(text,text) TO kiosk_reader,kiosk_librarian,kiosk_admin;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+GRANT SELECT ON public_products TO kiosk_reader;
+GRANT SELECT,INSERT,UPDATE,DELETE ON products TO kiosk_librarian,kiosk_admin;
+GRANT USAGE ON SEQUENCE products_id_seq TO kiosk_librarian;
+GRANT SELECT (id,product_id,client_id,product_name,unit_price,quantity,payment_method,created_at,reference)
+ ON product_sales TO kiosk_librarian,kiosk_admin;
+CREATE OR REPLACE FUNCTION set_staff_session(account integer, token_hash text, verified_hash text)
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+BEGIN
+ UPDATE public.user_accounts SET session_hash=token_hash,session_until=now()+interval '8 hours'
+ WHERE id=account AND is_active AND password_hash=verified_hash;
+ RETURN FOUND;
+END $$;
+CREATE OR REPLACE FUNCTION session_identity(token_hash text)
+RETURNS TABLE(id integer,role text) LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT u.id,r.name FROM public.user_accounts u JOIN public.employees e ON e.id=u.employee_id
+ JOIN public.roles r ON r.id=e.role_id WHERE u.session_hash=token_hash AND u.session_until>now() AND u.is_active
+$$;
+CREATE OR REPLACE FUNCTION sign_out(token_hash text) RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ UPDATE public.user_accounts SET session_hash=NULL,session_until=NULL WHERE session_hash=token_hash
+$$;
+CREATE OR REPLACE FUNCTION take_request(key text, maximum integer, seconds integer) RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+DECLARE used integer;
+BEGIN
+ DELETE FROM public.request_limits WHERE expires<=now();
+ INSERT INTO public.request_limits AS b VALUES(key,1,now()+make_interval(secs=>seconds))
+ ON CONFLICT(bucket) DO UPDATE SET hits=b.hits+1 RETURNING hits INTO used;
+ RETURN used<=maximum;
+END $$;
+REVOKE ALL ON FUNCTION set_staff_session(integer,text,text), session_identity(text), sign_out(text), take_request(text,integer,integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION set_staff_session(integer,text,text), session_identity(text), sign_out(text), take_request(text,integer,integer), expire_reservations() TO kiosk_auth;
 COMMIT;

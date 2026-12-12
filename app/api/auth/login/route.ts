@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       body.password.length > 128
     )
       throw new HttpError(400, "Enter a valid username and password.");
-    loginLimit(body.username);
+    await loginLimit(body.username);
     const { rows } = await database("auth").query(
       "SELECT * FROM authenticate_staff($1)",
       [body.username.toLowerCase()],
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     );
     if (!account?.is_active || !valid)
       throw new HttpError(401, "Invalid username or password.");
-    await createSession(account.id);
+    await createSession(account.id,account.password_hash);
     return Response.json({ role: account.role });
   } catch (error) {
     return fail(error);

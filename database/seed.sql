@@ -23,7 +23,7 @@ INSERT INTO publishers(name,address) VALUES ('Northstar Academic Press','Fiction
 INSERT INTO authors(first_name,last_name) VALUES ('Maya','Bennett'),('Omar','Reed'),('Lina','Hart'),('Evan','Brooks'),('Nora','Santos'),('Adam','Chen');
 INSERT INTO books(isbn,title,page_count,publication_year,genre,description,publisher_id) VALUES
  ('9781000000001','Python Programming',320,2024,'Programming','A practical introduction to Python for beginners.',1),
- ('9781000000002','Clean Code',280,2023,'Programming','Fictional assessment edition about readable software.',1),
+ ('9781000000002','Clean Code',280,2023,'Programming','Refactor everyday programs with focused functions, meaningful names and useful tests.',1),
  ('9781000000003','Database Systems',460,2025,'Computer Science','Relational design, SQL, and database transactions.',2),
  ('9781000000004','Artificial Intelligence Foundations',390,2024,'Computer Science','Search, learning, and responsible artificial intelligence.',3),
  ('9781000000005','A Brief History of Astronomy',240,2021,'Science','An illustrated journey through discoveries of the night sky.',3),

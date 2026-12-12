@@ -21,3 +21,8 @@ export type Book = {
     column_number: number;
   }[];
 };
+
+export type Product = {
+  id: number; name: string; category: string; description: string;
+  location: string; price: string; stock: number;
+};

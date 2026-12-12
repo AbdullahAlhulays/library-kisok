@@ -159,6 +159,7 @@ async function main() {
         );
       }
       await migrate(owner);
+      if (!initialized) await owner.query(await readFile("database/catalog-seed.sql","utf8"));
       // Also recover cleanly if an earlier first-time setup stopped before provisioning passwords.
       await owner.query(
         `CREATE FUNCTION pg_temp.set_local_password(role_name text,secret text) RETURNS void LANGUAGE plpgsql AS $$ BEGIN EXECUTE format('ALTER ROLE %I PASSWORD %L',role_name,secret); END $$`,

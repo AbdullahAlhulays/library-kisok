@@ -24,12 +24,12 @@ export async function completeCheckout(body: Record<string, unknown>) {
     return result.rows[0].reference;
   } catch (error) {
     if ((error as { code?: string }).code === "23514")
-      throw new HttpError(409, "The copy, price, dates, or checkout details changed. Review your checkout and try again.");
+      throw new HttpError(409, "The stock, copy, price, dates, or checkout details changed. Review your checkout and try again.");
     throw error;
   }
 }
 export async function getReceipt(reference: string): Promise<Receipt | undefined> {
-  if (!/^(PUR|BRW)-[0-9a-f-]{36}$/.test(reference)) return undefined;
+  if (!/^(PUR|BRW|POS)-[0-9a-f-]{36}$/.test(reference)) return undefined;
   let access: string;
   try { access = await checkoutAccess(); } catch { return undefined; }
   const result = await database("auth").query<{ receipt: Receipt }>("SELECT checkout_receipt($1,$2) AS receipt", [reference, access]);

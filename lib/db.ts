@@ -18,6 +18,7 @@ export function database(access: DatabaseAccess) {
     if (!connectionString) throw new Error(`Missing ${names[access]}`);
     pools[access] = new Pool({
       connectionString,
+      options: "-c timezone=Asia/Riyadh",
       max: 5,
       connectionTimeoutMillis: 5000,
       idleTimeoutMillis: 30000,
@@ -28,4 +29,11 @@ export function database(access: DatabaseAccess) {
     );
   }
   return pools[access]!;
+}
+
+let nextSweep = 0;
+export async function expireReservations() {
+  if (Date.now() < nextSweep) return;
+  await database("auth").query("SELECT expire_reservations()");
+  nextSweep = Date.now() + 30000;
 }

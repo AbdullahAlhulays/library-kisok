@@ -10,7 +10,10 @@ export type Receipt = {
   reference: string;
   type: CheckoutType;
   created_at: string;
-  client: ClientDetails & { book_title: string };
+  client: ClientDetails & { book_title?: string };
+  product_name?: string;
+  quantity?: number;
+  unit_price?: string;
   total: string;
   payment_method?: keyof typeof paymentMethods;
   borrow_date?: string;

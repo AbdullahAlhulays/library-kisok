@@ -37,7 +37,7 @@ export function fail(error: unknown) {
     );
   if (code === "40001" || code === "40P01")
     return Response.json({ error: "A competing transaction changed this copy. Please try again." }, { status: 409 });
-  console.error(error);
+  console.error("Request failed", code ?? "unexpected");
   return Response.json(
     { error: "The service is temporarily unavailable. Please try again." },
     { status: 503 },
@@ -74,6 +74,8 @@ export async function jsonBody(
   return body;
 }
 export function positiveId(value: unknown) {
+  if (typeof value !== "number" && (typeof value !== "string" || !/^\d+$/.test(value)))
+    throw new HttpError(400, "Invalid record ID.");
   const id = Number(value);
   if (!Number.isSafeInteger(id) || id < 1 || id > 2147483647)
     throw new HttpError(400, "Invalid record ID.");

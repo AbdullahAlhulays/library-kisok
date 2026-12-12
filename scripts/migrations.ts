@@ -23,6 +23,12 @@ export async function migrate(client: Client | PoolClient) {
       await client.query(await readFile("database/migrations/003-public-return-dates.sql", "utf8"));
       changed = true;
     }
+    if (!(await client.query("SELECT to_regclass('public.product_sales') AS retail")).rows[0].retail) {
+      await client.query(await readFile("database/migrations/004-retail.sql", "utf8"));
+      await client.query(await readFile("database/products-seed.sql", "utf8"));
+      changed = true;
+    }
+    await client.query(await readFile("database/refresh-descriptions.sql","utf8"));
     const permissions = await readFile("database/permissions.sql", "utf8");
     await client.query(permissions.replace(/^\s*(?:BEGIN|COMMIT);\s*$/gm, ""));
     await client.query("COMMIT");
