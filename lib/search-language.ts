@@ -27,9 +27,70 @@ export function budgetOf(text: string) {
   };
 }
 
+export const shades: Record<string, string> = {
+  Black: "أسود",
+  Blue: "أزرق",
+  Pink: "وردي",
+  Green: "أخضر",
+  Mint: "نعناعي",
+  Orange: "برتقالي",
+  Red: "أحمر",
+  Purple: "بنفسجي",
+  Yellow: "أصفر",
+  White: "أبيض",
+  Gold: "ذهبي",
+  Silver: "فضي",
+  Burgundy: "عنابي",
+};
+export function shadeOf(text: string) {
+  return Object.entries(shades).find(
+    ([en, ar]) =>
+      text.split(" ").includes(en.toLowerCase()) ||
+      text.includes(normalize(ar)) ||
+      text.includes(normalize(ar).replace(/^ا/, "") + "اء"),
+  )?.[0];
+}
 const vocabulary: [RegExp, string][] = [
+  [/glitter|لامع/, "glitter"],
+  [/scientific calculator|حاسب[هة] علمي/, "scientific calculator"],
+  [/حاسب[هة]|calculat(?:or|er)/, "calculator"],
+  [/مقلم|مقالم|pencil (?:case|pouch)/, "pencil case"],
+  [/حامل اقلام|pen (?:cup|holder)/, "pen cup"],
+  [/مشابك|binder clips/, "binder clips"],
+  [/رصاص (?:الي|ميكانيكي)|mechanical pencil/, "mechanical pencil"],
+  [/سنون|lead refill/, "lead refill"],
+  [/الوان خشب|اقلام (?:ال)?تلوين|colou?red pencil/, "colored pencils"],
+  [/شمع|crayons?/, "crayon"],
+  [/دائم|permanent marker/, "permanent marker"],
+  [/فرش|paint brush/, "paint brush"],
+  [/اكريليك|acrylic/, "acrylic"],
+  [/الوان مائي|watercolou?r/, "watercolour"],
+  [/كانفس|canvas board/, "canvas board"],
+  [/طلاء|دهان|\bpaints?\b/, "paint"],
+  [/فرجار|برجل|compass/, "compass"],
+  [/منقل[هة]|protractor/, "protractor"],
+  [/مثلثات|set squares/, "set squares"],
+  [/هندسي|هندس[هة]|geometry|geometric|drafting|technical drawing|engineering drawing/, "geometry"],
+  [/دبابيس|staples/, "staples"],
+  [/دباس|stapler/, "stapler"],
+  [/خرام|hole punch/, "hole punch"],
+  [/مقص|scissors/, "scissors"],
+  [/شريط لاصق|tape/, "tape"],
+  [/صمغ|غرا|لاصق ورق|glue|adhesive/, "glue"],
+  [/منظم|document org/, "document organizer"],
+  [/صيني[هة]|letter tray/, "letter tray"],
+  [/فاصل|فواصل|book ?marks?/, "bookmark"],
+  [/حامل كتب|book stand/, "book stand"],
+  [/مصباح|reading light/, "reading light"],
+  [/بطاقات|study cards|flash ?cards/, "study cards"],
+  [/مفكر|journal/, "journal"],
+  [/دفاتر رسم|كراس[هة] (?:ال)?رسم|كراسات رسم/, "sketchbook"],
+  [/حبر جاف|ballpoints?/, "ballpoint"],
+  [/حبر سائل|fountain pen/, "fountain pen"],
+  [/تخطيط|fineliner/, "fineliner"],
+  [/حبر جل|gel pens?|قلم جل/, "gel pen"],
   [
-    /ورق (?:a4 )?(?:ال|لل|ل)?(?:طباع[هة]|طابع[هة]|تصوير)|printer paper|printing paper|photocopy paper/,
+    /ورق (?:a[345] )?(?:ال|لل|ل)?(?:طباع[هة]|طابع[هة]|تصوير)|printer paper|printing paper|photocopy paper/,
     "printer paper",
   ],
   [/ورق (?:ال)?كتاب[هة]|writing paper|lined paper/, "writing paper"],
@@ -42,16 +103,19 @@ const vocabulary: [RegExp, string][] = [
   [/مسطر[هة]|مساطر|rulers?/, "ruler"],
   [/هايلايتر|تحديد|تظليل|highligh?ters?|highliter|hilighters?/, "highlighter"],
   [/سبور[هة]|ماركر|whiteboard|markers?/, "marker"],
-  [/(?:قلم|اقلام).{0,12}(?:اسود|سوداء)|black (?:ballpoint )?pens?|ballpoints?/, "black pen"],
-  [/(?:اقلام|قلم).{0,12}(?:ازرق|زرقاء|جل)|حبر جل|gel pens?|blue pens?/, "blue gel pen"],
   [/اقلام|قلم|\bpens?\b/, "pen"],
-  [/علام[هة] (?:للكتاب|كتاب)|فاصل|book ?marks?/, "bookmark"],
   [/ملف حلق|كلاسير|binders?/, "binder"],
   [/ملف|حافظ[هة]|folders?/, "folder"],
-  [/الوان مائي|watercolou?rs?/, "watercolour"],
   [/فحم|charcoal/, "charcoal"],
   [/ورق|اوراق|\bpaper\b/, "paper"],
 ];
+
+// Only fixed vocabulary can supply patterns. A mention in a description
+// (e.g. a ruler that fits a pencil case) is not a product type.
+export function productPattern(term: string) {
+  if (!vocabulary.some(([, value]) => value === term)) return;
+  return "(^| )" + term + "(s|es)?( |$)";
+}
 
 const sections: [RegExp, string][] = [
   [/للكتاب[هة]|ادوات (?:ال)?كتاب[هة]|writing (?:tools|supplies|instruments)/, "Writing"],
@@ -64,10 +128,14 @@ export function supplies(text: string) {
   const exclusion = /(?:except|excluding|without|but (?:not|no)|غير|بدون|ما ابي|مو )\s*(.+)$/.exec(text);
   const main = text.replace(exclusion?.[0] ?? "\0", "").trim();
   const keyword = (s: string) => vocabulary.find(([pattern]) => pattern.test(s))?.[1];
+  const university = /للجامع[هة]|للطلاب|university|college/.test(main);
   const query = keyword(main);
+  const shade = shadeOf(main);
+  const size = /\b[ab][3456]\b/.exec(main)?.[0];
   const category = query ? undefined : sections.find(([pattern]) => pattern.test(main))?.[1];
   if (
     !query &&
+    !university &&
     !category &&
     !/للمدرس[هة]|قرطاسي|مستلزمات|ادوات مدرس|stationery|supplies|\bproducts?\b/.test(main)
   )
@@ -77,14 +145,11 @@ export function supplies(text: string) {
     !/bookmark|فاصل/.test(main)
   )
     return;
-  // Avoid substituting a generic item for an unrecognised brand or variant.
-  const variant = /(?:\b(?:purple|green|red|pink|gold|silver)\b|بنفسجي|اخضر|احمر)/.exec(main);
   const alternatives = /\s(?:or|او)\s/.test(main);
-  const parts = main
-    .split(/\s+(?:and|or|او|plus|و)\s+|(?:\s+و)(?=قلم|دفتر|ممحا|مسطر|مبرا|ورق)/)
-    .map(keyword)
-    .filter((s): s is string => !!s);
-  const bundle = [...new Set(parts)];
+  const phrases = main.split(/\s+(?:and|or|او|plus|و)\s+|(?:\s+و)(?=قلم|دفتر|ممحا|مسطر|مبرا|ورق)/);
+  const parts = phrases.map(keyword).filter((s): s is string => !!s);
+  const bundle = university && !query ? ["notebook", "pen", "highlighter", "folder"] : [...new Set(parts)];
+  const affordable = /affordable|اقتصادي|رخيص/.test(main);
   const cheapest = /cheap|least expensive|lowest|ارخص|اوفر/.test(main);
   const recommend = /recommend|suggest|pick|choose|رشح|تقترح|اقترح|تنصح|ابي شي/.test(main);
   const quantity = /(\d{1,3})\s*(?:units|pieces|in stock|حبات|قطع)/.exec(main);
@@ -99,7 +164,11 @@ export function supplies(text: string) {
   return {
     count,
     alternatives,
-    query: variant ? variant[0] + " " + (query ?? "") : query,
+    query,
+    shade,
+    size,
+    affordable,
+    bundleShade: (term: string) => shadeOf(phrases.find((p) => keyword(p) === term) ?? ""),
     category,
     cheapest,
     recommend,

@@ -1,13 +1,17 @@
 "use client";
+import { LanguageSwitch, useLanguage } from "@/components/Language";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import LibraryBrand from "./LibraryBrand";
 import { calendarDate } from "@/lib/checkout-types";
 import { apiResources as resources } from "@/lib/management";
 type RecordRow = Record<string, string | number | boolean | null>;
-const label = (value: string) => value.replaceAll("_", " ");
+
 export default function Management({ role }: { role: "admin" | "librarian" }) {
+  const { ar, t, problem, titleOf, locationOf } = useLanguage();
+
   const router = useRouter();
+  const label = (v: string) => t(v.replaceAll("_", " "));
   const [resource, setResource] = useState("books");
   const [records, setRecords] = useState<RecordRow[]>([]);
   const [editing, setEditing] = useState<RecordRow | null>(null);
@@ -18,6 +22,22 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
   const [query, setQuery] = useState("");
   const [more, setMore] = useState(false);
   const definition = resources[resource];
+  function display(key: string, value: RecordRow[string]) {
+    if (value === null) return "—";
+    const text = String(value);
+    if (/^\d{4}-\d\d-\d\dT/.test(text)) return text.slice(0, 10);
+    if (!ar) return text;
+    if (key === "location") return locationOf(text);
+    if (key === "title") return titleOf(text);
+    if (
+      ["status", "payment_method", "payment_status", "is_active", "is_borrowable", "is_sellable"].includes(
+        key,
+      ) ||
+      (resource === "roles" && key === "name")
+    )
+      return label(text);
+    return ["genre", "category", "shade", "description"].includes(key) ? t(text) : text;
+  }
   const load = useCallback(async () => {
     const response = await fetch(`/api/admin/${resource}?page=${page}&q=${encodeURIComponent(query)}`, {
       cache: "no-store",
@@ -70,7 +90,8 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
     <>
       <header className="site-header">
         <LibraryBrand />
-        <span className="staff-role">{role} workspace</span>
+        <LanguageSwitch />
+        <span className="staff-role">{ar ? `لوحة ${label(role)}` : role + " workspace"}</span>
         <button
           className="secondary"
           onClick={async () => {
@@ -86,15 +107,15 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
             }
           }}
         >
-          Sign out
+          {t("Sign out")}
         </button>
       </header>
       <main className="staff-main">
-        <p className="eyebrow">STAFF DESK</p>
+        <p className="eyebrow">{t("STAFF DESK")}</p>
         <h1>{label(resource)}</h1>
         <div className="staff-toolbar">
           <label>
-            Record type
+            {t("Record type")}
             <select
               disabled={busy}
               value={resource}
@@ -119,13 +140,13 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
             </select>
           </label>
           <label>
-            Search records
+            {t("Search records")}
             <input
               type="search"
               disabled={busy}
               maxLength={100}
               value={query}
-              placeholder="Name, ID or reference"
+              placeholder={t("Name, ID or reference")}
               onChange={(e) => {
                 setPage(1);
                 setQuery(e.target.value);
@@ -134,29 +155,29 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
           </label>
           {!definition.readOnly && (
             <button disabled={busy} onClick={() => setEditing({})}>
-              Add record
+              {t("Add record")}
             </button>
           )}
         </div>
         <nav className="pager">
           <span>
-            Page {page} · {records.length} {records.length === 1 ? "record" : "records"}
+            {t("Page")} {page} · {records.length} {records.length === 1 ? t("record") : t("records")}
           </span>
           <button className="secondary" disabled={page === 1 || busy} onClick={() => setPage(page - 1)}>
-            Previous
+            {t("Previous")}
           </button>
           <button className="secondary" disabled={!more || busy} onClick={() => setPage(page + 1)}>
-            Next
+            {t("Next")}
           </button>
         </nav>
         {error && (
           <p role="alert" className="error">
-            {error}
+            {problem(error)}
           </p>
         )}
         {status && (
           <p role="status" className="status">
-            {status}
+            {t(status)}
           </p>
         )}
         {editing && (
@@ -192,10 +213,10 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
             }}
           >
             <h2>
-              {editing.id ? "Edit" : "Add"} {label(resource)}
+              {editing.id ? t("Edit") : t("Add")} {label(resource)}
             </h2>
             {Object.keys(definition.fields).some((f) => f.endsWith("_id")) && (
-              <p>Use the ID in the first column of the related record list.</p>
+              <p>{t("Use the ID in the first column of the related record list.")}</p>
             )}
             <div className="form-grid">
               {Object.entries(definition.fields)
@@ -243,18 +264,22 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
             </div>
             {resource === "borrowings" && (
               <p>
-                Choose reserved for future dates or borrowed for pickup today. Loans last one to three days.
+                {t(
+                  "Choose reserved for future dates or borrowed for pickup today. Loans last one to three days.",
+                )}
               </p>
             )}
             {resource === "user_accounts" && (
               <p>
-                Passwords require 12–128 characters. Leave blank while editing to keep the current password.
+                {t(
+                  "Passwords require 12–128 characters. Leave blank while editing to keep the current password.",
+                )}
               </p>
             )}
             <div className="actions">
-              <button disabled={busy}>Save record</button>
+              <button disabled={busy}>{t("Save record")}</button>
               <button type="button" className="secondary" onClick={() => setEditing(null)}>
-                Cancel
+                {t("Cancel")}
               </button>
             </div>
           </form>
@@ -266,7 +291,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                 {(records[0] ? Object.keys(records[0]) : []).map((key) => (
                   <th key={key}>{label(key)}</th>
                 ))}
-                {!definition.readOnly && resource !== "sales" && <th>Actions</th>}
+                {!definition.readOnly && resource !== "sales" && <th>{t("Actions")}</th>}
               </tr>
             </thead>
             <tbody>
@@ -279,11 +304,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                         key === "stock" ? (value === 0 ? "inventory empty-stock" : "inventory") : undefined
                       }
                     >
-                      {value === null
-                        ? "—"
-                        : typeof value === "string" && value.includes("T") && /^\d{4}-/.test(value)
-                          ? value.slice(0, 10)
-                          : String(value)}
+                      <bdi>{display(key, value)}</bdi>
                     </td>
                   ))}
                   {resource === "borrowings" ? (
@@ -295,14 +316,14 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                               disabled={busy}
                               onClick={() => void save("PUT", { id: record.id, status: "borrowed" })}
                             >
-                              Check out
+                              {t("Check out")}
                             </button>
                             <button
                               className="secondary"
                               disabled={busy}
                               onClick={() => void save("PUT", { id: record.id, status: "cancelled" })}
                             >
-                              Cancel reservation
+                              {t("Cancel reservation")}
                             </button>
                           </>
                         )}
@@ -317,7 +338,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                               })
                             }
                           >
-                            Return
+                            {t("Return")}
                           </button>
                         )}
                       </div>
@@ -333,7 +354,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                               disabled={busy}
                               onClick={() => setEditing(record)}
                             >
-                              Edit
+                              {t("Edit")}
                             </button>
                           )}
                           <button
@@ -342,7 +363,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                             onClick={() => {
                               if (
                                 window.confirm(
-                                  "Delete this record? Related historical records may prevent deletion.",
+                                  t("Delete this record? Related historical records may prevent deletion."),
                                 )
                               )
                                 void save(
@@ -356,7 +377,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
                                 );
                             }}
                           >
-                            Delete
+                            {t("Delete")}
                           </button>
                         </div>
                       </td>
@@ -366,7 +387,7 @@ export default function Management({ role }: { role: "admin" | "librarian" }) {
               ))}
             </tbody>
           </table>
-          {!records.length && <p className="editor">No records to display.</p>}
+          {!records.length && <p className="editor">{t("No records to display.")}</p>}
         </div>
       </main>
     </>

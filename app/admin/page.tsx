@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { arabic } from "@/lib/arabic";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { currentStaff } from "@/lib/auth";
@@ -7,11 +9,11 @@ async function StaffArea() {
   if (!staff) redirect("/login");
   return <Management role={staff.role} />;
 }
-export default function AdminPage() {
+export default async function AdminPage() {
+  const t = (await cookies()).get("folio_lang")?.value === "ar" ? arabic : (v: string) => v;
+
   return (
-    <Suspense
-      fallback={<main className="staff-main">Checking staff session…</main>}
-    >
+    <Suspense fallback={<main className="staff-main">{t("Checking staff session…")}</main>}>
       <StaffArea />
     </Suspense>
   );

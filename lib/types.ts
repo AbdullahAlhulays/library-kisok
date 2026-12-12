@@ -23,6 +23,15 @@ export type Book = {
 };
 
 export type Product = {
-  id: number; name: string; category: string; description: string;
-  location: string; price: string; stock: number;
+  name_ar: string | null;
+  description_ar: string | null;
+  family: string | null;
+  shade: string | null;
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  location: string;
+  price: string;
+  stock: number;
 };

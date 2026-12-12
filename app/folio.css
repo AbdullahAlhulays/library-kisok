@@ -577,3 +577,325 @@ body[data-locked] .session-lock {
   display: block;
   text-align: right;
 }
+
+/* Language and reading direction */
+button.language,
+.variants button {
+  background: #fffaf1;
+  color: var(--accent);
+  border: 1px solid #c7bdab;
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.language:hover,
+.variants button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent);
+}
+.language[lang="ar"],
+[dir="rtl"] body,
+[dir="rtl"]
+  body
+  :is(
+    h1,
+    h2,
+    h3,
+    small,
+    span,
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    p,
+    legend,
+    label,
+    th,
+    td,
+    strong,
+    dt,
+    dd
+  ) {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+}
+[dir="rtl"] :is(h1, h2, h3, .checkout-brand) {
+  line-height: 1.4;
+  font-weight: 650;
+}
+[dir="rtl"]
+  :is(.catalog-title, .book-card, th, td, .message-content, .book-dialog-content, .checkout-book) {
+  text-align: start;
+}
+[dir="rtl"] .library-catalog-status {
+  margin-left: 0;
+  margin-right: auto;
+}
+[dir="rtl"] .pager span {
+  margin-right: 0;
+  margin-left: auto;
+}
+[dir="rtl"] .book-dialog-inner > .dialog-close {
+  right: auto;
+  left: 16px;
+}
+[dir="rtl"]
+  :is(.receipt-reference, input[type="email"], input[type="tel"], input[type="date"], .camera-buttons) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="rtl"] .checkout-facts dd {
+  text-align: end;
+}
+[dir="rtl"] .checkout-brand small {
+  font-size: 12px;
+}
+[dir="rtl"] .studio-item {
+  line-height: 1.55;
+}
+[dir="rtl"] .eyebrow {
+  font-size: 13px;
+}
+.original {
+  display: block;
+  font:
+    normal 13px/1.5 "Segoe UI",
+    sans-serif;
+  color: var(--muted);
+}
+[dir="rtl"] .original {
+  text-align: right;
+}
+.catalog-dialog header > .language,
+.checkout-header > .language,
+.site-header > .language {
+  margin-inline-start: auto;
+  margin-inline-end: 10px;
+}
+.book-dialog-inner > .language {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+}
+.assistant-panel > header {
+  align-items: center;
+}
+.studio-search {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.studio-search input {
+  flex-basis: 100%;
+}
+.studio-search button {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.studio .range {
+  font-size: 13px;
+  margin: 4px 0 12px;
+  color: #665945;
+}
+.show-more {
+  display: block;
+  margin: 18px auto 0;
+}
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.studio-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 185px;
+}
+.studio-item strong {
+  max-width: 100%;
+}
+.login > .language {
+  margin-block: 10px;
+}
+@media (max-width: 1050px) {
+  .session-actions > .language {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .library-header .staff-link svg {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .departments {
+    top: 74px;
+  }
+}
+@media (max-width: 750px) {
+  .departments {
+    top: 66px;
+  }
+  .checkout-header,
+  .site-header,
+  .receipt-controls .checkout-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .checkout-header > .language,
+  .site-header > .language {
+    margin-inline-end: 0;
+  }
+  .library-header .checkout-brand small {
+    display: none;
+  }
+  .library-header .checkout-brand {
+    font-size: 16px;
+  }
+  .assistant-panel header > .language {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .studio.catalog-dialog {
+    padding: 16px;
+  }
+  .studio-search > div {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+  }
+  .studio-search button {
+    flex-shrink: 0;
+  }
+  .studio-search input {
+    min-width: 0;
+  }
+  .studio h2 {
+    font-size: 24px;
+  }
+  .studio .eyebrow {
+    display: none;
+  }
+  .catalog-dialog header > .language {
+    margin-inline-end: 3px;
+    padding: 6px 9px;
+  }
+  .catalog-dialog > header {
+    gap: 5px;
+  }
+  .catalog-dialog h2 {
+    font-size: 22px;
+  }
+  .pager {
+    flex-wrap: wrap;
+  }
+  .staff-main {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 465px) {
+  .library-header .checkout-brand span {
+    display: none;
+  }
+  .library-header {
+    gap: 3px;
+    padding-inline: 8px;
+  }
+  .session-actions .end-visit,
+  .session-actions .staff-link {
+    padding-inline: 6px;
+  }
+  .library-header > div {
+    padding: 3px;
+  }
+  .checkout-header .checkout-brand small {
+    display: none;
+  }
+  .checkout-header .checkout-brand {
+    font-size: 17px;
+  }
+  .checkout-header .checkout-brand svg {
+    width: 30px;
+  }
+}
+@media print {
+  .language {
+    display: none !important;
+  }
+}
+
+[dir="rtl"] .library-assistant {
+  right: 24px;
+  left: auto;
+}
+[dir="rtl"] .assistant-toggle .library-robot {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .chat-composer textarea:placeholder-shown {
+  text-align: right;
+}
+[dir="rtl"] .studio-detail .eyebrow {
+  display: block;
+}
+@media (min-width: 751px) {
+  [dir="rtl"] .assistant-panel {
+    left: auto;
+    right: 190px;
+  }
+  [dir="rtl"] .assistant-standing-robot {
+    left: auto;
+    right: -170px;
+  }
+}
+@media (max-width: 750px) {
+  [dir="rtl"] .library-assistant {
+    right: 8px;
+  }
+}
+
+@media (max-width: 410px) {
+  .camera-navigation {
+    bottom: 110px;
+  }
+  .assistant-toggle {
+    gap: 7px;
+  }
+  .assistant-toggle > span {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .library-assistant {
+    bottom: 8px;
+  }
+  .assistant-toggle .library-robot {
+    width: 62px;
+  }
+}
+@media (max-width: 365px) {
+  .session-actions > .language {
+    padding-inline: 6px;
+  }
+  .library-header .session-actions :is(.staff-link, .end-visit) {
+    font-size: 11px;
+  }
+  .library-header .checkout-brand svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .library-header .departments button {
+    padding-inline: 10px;
+  }
+  .session-actions .end-visit,
+  .library-header .staff-link {
+    padding-inline: 8px;
+  }
+}
+
+.table-wrap .actions button {
+  white-space: nowrap;
+}

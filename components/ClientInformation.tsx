@@ -1,10 +1,14 @@
+"use client";
+import { useLanguage } from "@/components/Language";
 import type { ClientDetails } from "@/lib/checkout-types";
 export default function ClientInformation({ details }: { details: ClientDetails }) {
+  const { t } = useLanguage();
+
   return (
     <fieldset className="client-fields">
-      <legend>Your information</legend>
+      <legend>{t("Your information")}</legend>
       <label>
-        Full name
+        {t("Full name")}
         <input
           name="full_name"
           autoComplete="off"
@@ -14,7 +18,7 @@ export default function ClientInformation({ details }: { details: ClientDetails 
         />
       </label>
       <label>
-        Email address
+        {t("Email address")}
         <input
           name="email"
           type="email"
@@ -25,22 +29,22 @@ export default function ClientInformation({ details }: { details: ClientDetails 
         />
       </label>
       <label>
-        Phone number
+        {t("Phone number")}
         <input
           name="phone"
           type="tel"
           autoComplete="off"
           aria-describedby="phone-help"
           placeholder="0501234567"
-          pattern="05[0-9]{8}|\+[1-9][0-9]{7,14}"
+          pattern="[0٠][5٥][0-9٠-٩]{8}|\+[1-9١-٩][0-9٠-٩]{7,14}"
           required
           maxLength={16}
           defaultValue={details.phone}
         />
       </label>
-      <small id="phone-help">Saudi mobile (05…) or international number (+966…).</small>
+      <small id="phone-help">{t("Saudi mobile (05…) or international number (+966…).")}</small>
       <label>
-        Address
+        {t("Address")}
         <textarea
           name="address"
           autoComplete="off"

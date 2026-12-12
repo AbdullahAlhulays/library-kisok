@@ -1,6 +1,10 @@
+"use client";
+import { useLanguage } from "@/components/Language";
 import Link from "next/link";
 
 export default function LibraryBrand({ linked = true }: { linked?: boolean }) {
+  const { t } = useLanguage();
+
   const content = (
     <>
       <svg viewBox="0 0 44 44" aria-hidden="true">
@@ -10,7 +14,8 @@ export default function LibraryBrand({ linked = true }: { linked?: boolean }) {
         <path d="M22 21V34M7 23Q15 23 22 28Q29 23 37 24" fill="none" stroke="#124b42" strokeWidth="2" />
       </svg>
       <span>
-        Folio Dune<small>LIBRARY &amp; STATIONERY</small>
+        {t("Folio Dune")}
+        <small>{t("LIBRARY & STATIONERY")}</small>
       </span>
     </>
   );

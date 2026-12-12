@@ -1,0 +1,80 @@
+[
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 25.5,
+    "drag90": 174.1,
+    "fps": 30.201,
+    "mean": 33.112,
+    "p95": 49.5,
+    "draws": 115.868,
+    "url": "http://127.0.0.1:3126",
+    "refreshHz": 60.024,
+    "ready": 1507,
+    "heapMiB": 8.205
+  },
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 29.3,
+    "drag90": 100.5,
+    "fps": 30.277,
+    "mean": 33.028,
+    "p95": 35.6,
+    "draws": 53.783,
+    "url": "http://127.0.0.1:3000",
+    "refreshHz": 29.99,
+    "ready": 887,
+    "heapMiB": 7.807
+  },
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 25.5,
+    "drag90": 186.8,
+    "fps": 30.234,
+    "mean": 33.075,
+    "p95": 49.1,
+    "draws": 115.868,
+    "url": "http://127.0.0.1:3126",
+    "refreshHz": 29.999,
+    "ready": 1029,
+    "heapMiB": 8.21
+  },
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 27.5,
+    "drag90": 94.6,
+    "fps": 30.186,
+    "mean": 33.128,
+    "p95": 51.6,
+    "draws": 53.993,
+    "url": "http://127.0.0.1:3000",
+    "refreshHz": 30.008,
+    "ready": 748,
+    "heapMiB": 7.802
+  },
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 27.5,
+    "drag90": 191.8,
+    "fps": 30.223,
+    "mean": 33.087,
+    "p95": 37,
+    "draws": 115.842,
+    "url": "http://127.0.0.1:3126",
+    "refreshHz": 29.99,
+    "ready": 1116,
+    "heapMiB": 8.2
+  },
+  {
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "first": 29.4,
+    "drag90": 89.9,
+    "fps": 30.257,
+    "mean": 33.051,
+    "p95": 34.5,
+    "draws": 53.783,
+    "url": "http://127.0.0.1:3000",
+    "refreshHz": 29.999,
+    "ready": 744,
+    "heapMiB": 7.808
+  }
+]

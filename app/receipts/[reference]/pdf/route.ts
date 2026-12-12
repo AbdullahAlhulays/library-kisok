@@ -19,7 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ref
     const browser = await chromium.launch({ channel: "chrome", headless: true });
     try {
       const context = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block" });
-      await context.addCookies([{ name: checkoutCookie, value: token, url: origin, httpOnly: true, sameSite: "Strict" }]);
+      await context.addCookies([{name:"folio_lang",value:(await cookies()).get("folio_lang")?.value==="ar"?"ar":"en",url:origin},{ name: checkoutCookie, value: token, url: origin, httpOnly: true, sameSite: "Strict" }]);
       const page = await context.newPage();
       await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
       const response = await page.goto(`${origin}/receipts/${receipt.reference}`, { waitUntil: "networkidle", timeout: 20000 });

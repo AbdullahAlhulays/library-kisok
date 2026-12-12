@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Book } from "@/lib/types";
 import type { createLibraryScene } from "@/lib/library-scene";
@@ -13,6 +14,8 @@ export default forwardRef<LibrarySceneHandle, Props>(function LibraryScene(
   { books, onSelect, onHeading, onFallback },
   ref,
 ) {
+  const { t } = useLanguage();
+
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<ReturnType<typeof createLibraryScene> | null>(null);
   const yaw = useRef(0);
@@ -40,6 +43,7 @@ export default forwardRef<LibrarySceneHandle, Props>(function LibraryScene(
           select: onSelect,
           heading: onHeading,
           failure: fail,
+          translate: t,
         });
       })
       .catch(fail);
@@ -52,13 +56,13 @@ export default forwardRef<LibrarySceneHandle, Props>(function LibraryScene(
         engine.current = null;
       }
     };
-  }, [books, onSelect, onHeading, onFallback]);
+  }, [t, books, onSelect, onHeading, onFallback]);
   return (
     <div
       className="library-scene"
       ref={host}
       role="region"
-      aria-label="360 degree library. Drag or swipe to look around, or use the rotation buttons."
+      aria-label={t("360 degree library. Drag or swipe to look around, or use the rotation buttons.")}
       tabIndex={0}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -69,8 +73,10 @@ export default forwardRef<LibrarySceneHandle, Props>(function LibraryScene(
     >
       {failed && (
         <div className="scene-fallback">
-          <h2>The library is still open.</h2>
-          <p>3D viewing is unavailable on this device. Browse all available titles using the catalog.</p>
+          <h2>{t("The library is still open.")}</h2>
+          <p>
+            {t("3D viewing is unavailable on this device. Browse all available titles using the catalog.")}
+          </p>
         </div>
       )}
     </div>

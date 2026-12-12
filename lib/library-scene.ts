@@ -69,6 +69,7 @@ export function createLibraryScene(
   callbacks: {
     select: (id: number) => void;
     heading: (degrees: number) => void;
+    translate: (s: string) => string;
     failure: () => void;
   },
 ) {
@@ -195,7 +196,7 @@ export function createLibraryScene(
       context.font = "500 44px Georgia";
       context.textAlign = "center";
       context.textBaseline = "middle";
-      context.fillText(departments[bay], 512, 58, 940);
+      context.fillText(callbacks.translate(departments[bay]), 512, 58, 940);
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       const plaque = new THREE.Mesh(
@@ -206,6 +207,26 @@ export function createLibraryScene(
       group.add(plaque);
     }
   }
+  // Only fixed fittings are batched. Individual books stay pickable and can slide forward.
+  scene.updateMatrixWorld(true);
+  const batches = new Map<THREE.Material, THREE.Mesh[]>();
+  for (const group of shelfGroups) {
+    for (const child of group.children) {
+      if (!(child instanceof THREE.Mesh) || ![unitBox, clay, foliage].includes(child.geometry)) continue;
+      const groupByFinish = batches.get(child.material) ?? [];
+      groupByFinish.push(child);
+      batches.set(child.material, groupByFinish);
+    }
+  }
+  for (const [material, parts] of batches) {
+    const batch = new THREE.InstancedMesh(parts[0].geometry, material, parts.length);
+    parts.forEach((part, index) => {
+      batch.setMatrixAt(index, part.matrixWorld);
+      part.removeFromParent();
+    });
+    scene.add(batch);
+  }
+  batches.clear();
   const bookGeometry = new THREE.BoxGeometry(0.424, 0.6, 0.075);
   const coverGeometry = new THREE.PlaneGeometry(0.424, 0.6);
   const pageGeometry = new THREE.PlaneGeometry(0.064, 0.57);
@@ -272,7 +293,7 @@ export function createLibraryScene(
     moving ||= Math.abs(pitchDifference) > 0.0001;
     const zoomDifference = targetFov - camera.fov;
     camera.fov += zoomDifference * (1 - Math.exp(-elapsed * 13));
-    camera.updateProjectionMatrix();
+    if (zoomDifference) camera.updateProjectionMatrix();
     moving ||= Math.abs(zoomDifference) > 0.001;
     host.dataset.fieldOfView = camera.fov.toFixed(2);
     for (const mesh of meshes) {
@@ -300,7 +321,8 @@ export function createLibraryScene(
   };
   const controls = cameraControls(renderer.domElement, {
     rotate: (angle) => {
-      targetYaw += angle;
+      // Track a finger or mouse directly. Only buttons use eased turns.
+      targetYaw = camera.rotation.y += angle;
       requestRender();
     },
     zoom: (delta) => {
@@ -374,6 +396,7 @@ export function createLibraryScene(
         materials = new Set<THREE.Material>();
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
+          if (object instanceof THREE.InstancedMesh) object.dispose();
           geometries.add(object.geometry);
           for (const material of Array.isArray(object.material) ? object.material : [object.material])
             materials.add(material);

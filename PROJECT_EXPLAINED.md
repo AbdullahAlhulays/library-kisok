@@ -64,8 +64,8 @@ erDiagram
 | clients | Guest contact records, unique by normalized phone number |
 | borrowings | Reservations, pickups, due dates, returns and cancellations |
 | sales | One permanent sale per physical copy, including its historical price |
-| products | Sale-only supplies with SAR price, stock and a short physical location |
-| product_sales | One product per order with quantity, original name, unit price, customer and receipt fields |
+| products | One row per sellable variant with two names and descriptions, a shared family, optional shade, SAR price, stock and a shelf code |
+| product_sales | One product per order with quantity, original English and Arabic names, unit price, customer and receipt fields |
 | roles | Fixed administrator and librarian roles |
 | employees | Staff details and role assignment |
 | user_accounts | Staff authentication, salted scrypt hashes, active state and current session hash |
@@ -80,3 +80,11 @@ The original 14 tables remain. The two retail tables use normal foreign keys. Th
 Visitors can search public catalog views and confirm their own checkout. A librarian manages the catalog, author links, shelves, stock, clients and circulation. Both staff roles can record book sales and inspect transactions. Product sales originate at checkout. Admins alone manage employees, accounts, role assignments and confidential publisher invoices. The API rechecks each active staff session, then uses the matching database role. A new login replaces the previous session on that account.
 
 DeepSeek receives a question and limited public context. It proposes a structured intent. The server checks the allowed fields, ranges and types. Prices, stock, shelf positions and titles come from fixed parameterized queries using the public reader. Customer text and model output cannot choose SQL, modify stock or fetch a staff record. The server writes the answer from retrieved rows and known policy text. When the provider fails, local search uses catalog names, PostgreSQL similarity, simple language rules and Arabic and Saudi vocabulary, budget rules and quantity checks. Complex phrasing is a limitation.
+
+## How the bilingual display works
+
+The language button writes a year-long preference cookie. Next.js reads it when rendering the page and sets the language and reading direction. Refreshing server components keeps local form state. A visitor reset still removes customer data. The PDF renderer receives the same language preference alongside its existing receipt authorization.
+
+`lib/arabic.ts` pairs each demonstration book title and description with Arabic copy. Editing the source text stops that translation from matching. Covers retain the original published title. Product translations live in PostgreSQL and can be edited from Products. Each family links only variants of the same design and size. The assistant queries that family again for color follow-ups and omits sold-out variants.
+
+The room loads Three.js separately. Static shelf fittings that share a geometry and material render together. Dragging updates the angle directly while buttons ease into position. The compass updates without rerendering the full React tree. Catalog refreshes run once a minute when visible with no open dialog, on return to the tab and after closing book details. The studio loads on demand, displays 20 lightweight illustrations at a time and adds no meshes to the reading room.

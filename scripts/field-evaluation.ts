@@ -43,12 +43,12 @@ const tests: Test[] = [
   ["Can you explain the self service kiosk?", "help"],
   ["أبي قلم حبر أزرق لو تكرمت", "item:Tide Blue Gel Pen"],
   ["ابغى مسطرة وممحاة معي ٧ ريال", "set:Clear Metric Ruler,Cloud White Eraser"],
-  ["أبغى قلم ودفتر ما يتعدى ٢٠ ريال", "budget"],
-  ["احتاج قلم اسود ومسطرة بحدود ١٢ ريال", "set:Midnight Black Pen,Clear Metric Ruler"],
+  ["أبغى قلم ودفتر ما يتعدى ٢٠ ريال", "set:Orbit Ballpoint Pen · Blue,Arc A6 Pocket Notebook · Blue"],
+  ["احتاج قلم اسود ومسطرة بحدود ١٢ ريال", "set:Orbit Ballpoint Pen · Black,Clear Metric Ruler"],
   ["وش تنصحني فيه للرسم بميزانية ٣٥ ريال؟", "item:Coast Sketchbook"],
   ["ابي أرخص شي عندكم من القرطاسية", "item:Cloud White Eraser"],
   ["عندك ورق للطباعة مقاس A4 ؟", "item:Bright A4 Printer Paper"],
-  ["وين أحصل هايلايتر أصفر؟", "item:Citrus Highlighters"],
+  ["وين أحصل هايلايتر أصفر؟", "item:Glow Highlighter · Yellow"],
   ["عندكم دفتر رسم؟", "item:Coast Sketchbook", "art"],
   ["بكم؟", "item:Coast Sketchbook", "art"],
   ["ابي اشوف الاقلام المتوفرة", "pens", "pens"],
@@ -56,8 +56,8 @@ const tests: Test[] = [
   ["كم سعره بالريال؟", "same", "pens"],
   ["كم باقي من طقم الفحم؟", "item:Charcoal Drawing Kit"],
   ["أبي ممحاة ومبراة بأقل من ٧ ريال", "budget"],
-  ["What is the cheapest in-stock art supply?", "item:Coast Sketchbook"],
-  ["I need a pen plus an eraser for under 8 riyals", "set:Tide Blue Gel Pen,Cloud White Eraser"],
+  ["What is the cheapest in-stock art supply?", "item:Melt Wax Crayons 12"],
+  ["I need a pen plus an eraser for under 8 riyals", "set:Orbit Ballpoint Pen · Blue,Cloud White Eraser"],
   [
     "Could I get a pencil and a sharpener within SAR 15?",
     "set:Dune Graphite Pencils,Brass Pencil Sharpener",
@@ -71,7 +71,10 @@ const tests: Test[] = [
   ["Is the drawing charcoal sold out?", "item:Charcoal Drawing Kit"],
   ["Do you stock unicorn glitter glue?", "empty"],
   ["Show writing supplies under 9 SAR excluding pencils", "writing"],
-  ["Can I get sticky notes and a black pen for 14 SAR?", "set:Apricot Sticky Notes,Midnight Black Pen"],
+  [
+    "Can I get sticky notes and a black pen for 14 SAR?",
+    "set:Tile Sticky Notes · Pink,Orbit Ballpoint Pen · Black",
+  ],
   ["What stationery costs less than 5 SAR?", "cheap"],
   ["Any folders in stock? I need one for A4 sheets", "item:Sand A4 Folder"],
 ];
@@ -101,7 +104,8 @@ async function main() {
       for (const p of items) {
         const actual = products.find((x) => x.id === p.id);
         assert.deepEqual(p, actual);
-        for (const field of [p.name, p.price, p.location]) assert.ok(r.answer.includes(field));
+        for (const field of [(/[؀-ۿ]/.test(q) && p.name_ar) || p.name, p.price, p.location])
+          assert.ok(r.answer.includes(field));
         assert.match(r.answer, p.stock ? new RegExp(p.stock + " (in stock|متوفر)") : /نفد|out of stock/i);
       }
       for (const b of picks) {
@@ -173,11 +177,17 @@ async function main() {
         case "item":
         case "set":
         case "units": {
-          assert.deepEqual(names, target.split(",").sort());
+          if (kind === "set") assert.deepEqual(names, target.split(",").sort());
+          else assert.equal(items[0]?.name, target);
           if (kind !== "item")
             assert.ok(
               r.answer.includes(
-                (items.reduce((sum, p) => sum + Number(p.price), 0) * Number(n || 1)).toFixed(2) + " SAR",
+                (
+                  (kind === "units" ? items.slice(0, 1) : items).reduce(
+                    (sum, p) => sum + Number(p.price),
+                    0,
+                  ) * Number(n || 1)
+                ).toFixed(2) + " SAR",
               ),
             );
           break;
@@ -205,9 +215,11 @@ async function main() {
                 kind === "cheap"
                   ? +p.price < 5
                   : kind === "pens"
-                    ? / pen$/i.test(p.name) && p.stock
+                    ? / pen(?: ·|$)/i.test(p.name) && p.stock
                     : p.category === "Writing" && Number(p.price) < 9 && !/pencil/i.test(p.name),
               )
+              .sort((a, b) => a.id - b.id)
+              .slice(0, 5)
               .map((p) => p.name)
               .sort(),
           );

@@ -18,7 +18,7 @@ export async function GET(_request: Request, context: Context) {
     const { resource, pool } = await access(context);
     const columns =
       resource === "products"
-        ? "id,name,category,location,price,stock,description"
+        ? "id,name,category,location,price,stock,description,name_ar,description_ar,family,shade"
         : resource === "product_sales"
           ? "id,product_name,quantity,unit_price,quantity*unit_price AS total,created_at,client_id,product_id,payment_method,reference"
           : resource === "user_accounts"

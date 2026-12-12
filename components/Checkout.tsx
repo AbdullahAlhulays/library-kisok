@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import type { Product } from "@/lib/types";
@@ -15,6 +16,7 @@ export default function Checkout({
   book: { title: string; id: number; price: string; product?: Product; quantity?: number };
   type: CheckoutType;
 }) {
+  const { t, problem } = useLanguage();
 
   const [client, setClient] = useState<ClientDetails>(emptyClient);
   const [step, setStep] = useState<"details" | "payment">("details");
@@ -93,7 +95,14 @@ export default function Checkout({
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const details = Object.fromEntries(
-      Object.keys(emptyClient).map((key) => [key, String(form.get(key) ?? "").trim()]),
+      Object.keys(emptyClient).map((key) => [
+        key,
+        key === "phone"
+          ? String(form.get(key) ?? "")
+              .trim()
+              .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+          : String(form.get(key) ?? "").trim(),
+      ]),
     ) as ClientDetails;
     if (details.full_name.split(/\s+/).length < 2) {
       setError("Enter your first and last name.");
@@ -111,16 +120,18 @@ export default function Checkout({
         <p className="eyebrow">
           {type === "purchase"
             ? book.product
-              ? "STATIONERY CHECKOUT"
-              : "BOOK CHECKOUT"
-            : "FREE BORROWING"}
+              ? t("STATIONERY CHECKOUT")
+              : t("BOOK CHECKOUT")
+            : t("FREE BORROWING")}
         </p>
-        <h1>{type === "purchase" ? "Make it yours." : "Your next read awaits."}</h1>
-        {type === "borrowing" && <p>Choose your dates. Borrow for up to three days, free of charge.</p>}
+        <h1>{type === "purchase" ? t("Make it yours.") : t("Your next read awaits.")}</h1>
+        {type === "borrowing" && (
+          <p>{t("Choose your dates. Borrow for up to three days, free of charge.")}</p>
+        )}
       </div>
       {error && (
         <p className="checkout-error" role="alert">
-          {error}
+          {problem(error)}
         </p>
       )}
       <div className="checkout-grid" aria-busy={busy}>
@@ -132,9 +143,9 @@ export default function Checkout({
               <ClientInformation details={client} />
               {type === "borrowing" && (
                 <fieldset className="client-fields">
-                  <legend>Borrowing dates</legend>
+                  <legend>{t("Borrowing dates")}</legend>
                   <label>
-                    Borrowing date
+                    {t("Borrowing date")}
                     <input
                       name="borrow_date"
                       type="date"
@@ -154,7 +165,7 @@ export default function Checkout({
                     />
                   </label>
                   <label>
-                    Return date
+                    {t("Return date")}
                     <input
                       name="due_date"
                       type="date"
@@ -166,13 +177,14 @@ export default function Checkout({
                     />
                   </label>
                   <small>
-                    Maximum three days. Return on the selected date; the next reservation may start that
-                    day. Future dates create a reservation.
+                    {t(
+                      "Maximum three days. Return on the selected date; the next reservation may start that day. Future dates create a reservation.",
+                    )}
                   </small>
                 </fieldset>
               )}
               <button type="submit" disabled={!ready}>
-                {type === "purchase" ? "Continue to payment" : "Confirm borrowing"}
+                {type === "purchase" ? t("Continue to payment") : t("Confirm borrowing")}
               </button>
             </form>
           ) : (
@@ -182,12 +194,12 @@ export default function Checkout({
                 void confirm(client);
               }}
             >
-              <h2>Choose a simulated payment</h2>
+              <h2>{t("Choose a simulated payment")}</h2>
               <p className="checkout-notice">
-                Demonstration only. No money will be charged. Do not enter card details.
+                {t("Demonstration only. No money will be charged. Do not enter card details.")}
               </p>
               <fieldset className="payment-options">
-                <legend className="sr-only">Simulated payment method</legend>
+                <legend className="sr-only">{t("Simulated payment method")}</legend>
                 {Object.entries(paymentMethods).map(([value, label]) => (
                   <label key={value}>
                     <input
@@ -198,16 +210,16 @@ export default function Checkout({
                       onChange={() => setMethod(value)}
                       required
                     />
-                    <span>{label}</span>
+                    <span>{t(label)}</span>
                   </label>
                 ))}
               </fieldset>
               <div className="checkout-actions">
                 <button type="button" className="secondary" onClick={() => setStep("details")}>
-                  Edit information
+                  {t("Edit information")}
                 </button>
                 <button type="submit" disabled={!method || !ready}>
-                  Confirm simulated purchase
+                  {t("Confirm simulated purchase")}
                 </button>
               </div>
             </form>

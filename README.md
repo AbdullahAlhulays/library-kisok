@@ -4,7 +4,9 @@ Folio Dune is a fictional library and stationery counter built as a freelance po
 
 ![Folio Dune reading room](docs/kiosk.png)
 
-[Three-minute demonstration and screenshots](PORTFOLIO.md) · [Stationery studio](docs/studio.png) · [Mobile kiosk](docs/mobile.png) · [Staff desk](docs/dashboard.png) · [Presenter guide and ER diagram](PROJECT_EXPLAINED.md) · [Test evidence and limitations](VERIFICATION.md)
+Choose **العربية** for the Arabic interface or **English** to switch back. This preference survives a refresh. Prices are in Saudi riyals. Use fictional customer details only.
+
+[Arabic room](docs/library-ar.png) · [Arabic mobile shelves](docs/supplies-ar.png) · [Color options](docs/atlas-ar.png) · [Three-minute demonstration and screenshots](PORTFOLIO.md) · [Stationery studio](docs/studio.png) · [Mobile kiosk](docs/mobile.png) · [Staff desk](docs/dashboard.png) · [Presenter guide and ER diagram](PROJECT_EXPLAINED.md) · [Test evidence and limitations](VERIFICATION.md)
 
 ## Local setup
 
@@ -17,7 +19,7 @@ npm run db:local
 
 Leave that terminal open. In another terminal run `npm run dev`, then open [the kiosk](http://localhost:3000). Use `npm.cmd` on Windows if PowerShell blocks npm scripts. Stop the database with Ctrl+C in its terminal. The database is preserved for the next start.
 
-On the first run, the script creates an isolated cluster on 127.0.0.1 port 55433, generates role passwords, writes four application URLs to `.env.local` and seeds fictional data. Fresh local installations have 66 titles and 18 products. It refuses to replace conflicting database URLs. Keep `.cache/local-database.json`, the local cluster and all environment files private. The example file documents the settings for manual installations. Do not copy its placeholder URLs before using the automatic setup.
+On the first run, the script creates an isolated cluster on 127.0.0.1 port 55433, generates role passwords, writes four application URLs to `.env.local` and seeds fictional data. Fresh local installations have 66 titles and 199 stationery products in eight departments. It refuses to replace conflicting database URLs. Keep `.cache/local-database.json`, the local cluster and all environment files private. The example file documents the settings for manual installations. Do not copy its placeholder URLs before using the automatic setup.
 
 For a shared kiosk set `KIOSK_SHARED_DEVICE=1` in `.env.local` and restart the app. This disables PDF downloads in both the interface and API. Use a managed browser with autofill, saved passwords, saved print files and history access disabled. Restrict print destinations to the intended printer. Use a separate staff workstation or browser profile. Staff sessions have an eight-hour ceiling and require explicit sign-out.
 
@@ -65,6 +67,8 @@ flowchart LR
 | `scripts/` | Setup, account creation and database/browser checks |
 | `tests/` and `data/` | Unit tests, original mocked protocol harness and all 197 historical questions |
 | `docs/` | Selected screenshots from test data |
+
+For an existing local installation, start the database, run `npm run db:migrate` and rebuild before starting the new version. Migration 005 adds bilingual product copy, variant groups, colors and Arabic receipt snapshots. It adds no tables. The 181 additional sample products are inserted once. Existing stock and prices are preserved. Staff can fill in both names and descriptions, use the same family for related colors and give each variant its own stock, price and location.
 
 The stack is Next.js 16.4.6, React 19.3, TypeScript, CSS with Tailwind, Three.js, PostgreSQL with pg, native fetch, QRCode and Playwright. The application uses four pools of up to five connections each. No external AI framework or additional service is required.
 

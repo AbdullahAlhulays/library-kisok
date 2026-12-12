@@ -1,7 +1,10 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 export default function LoginForm() {
+  const { t, problem } = useLanguage();
+
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -26,39 +29,26 @@ export default function LoginForm() {
           router.push("/admin");
           router.refresh();
         } catch (error) {
-          setError(
-            error instanceof Error ? error.message : "Unable to sign in.",
-          );
+          setError(error instanceof Error ? error.message : t("Unable to sign in."));
         } finally {
           setBusy(false);
         }
       }}
     >
       <label className="field">
-        Username
-        <input
-          name="username"
-          autoComplete="username"
-          required
-          maxLength={50}
-        />
+        {t("Username")}
+        <input name="username" autoComplete="username" required maxLength={50} />
       </label>
       <label className="field">
-        Password
-        <input
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          maxLength={128}
-        />
+        {t("Password")}
+        <input name="password" type="password" autoComplete="current-password" required maxLength={128} />
       </label>
       {error && (
         <p role="alert" className="error">
-          {error}
+          {problem(error)}
         </p>
       )}
-      <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      <button disabled={busy}>{busy ? t("Signing in…") : t("Sign in")}</button>
     </form>
   );
 }

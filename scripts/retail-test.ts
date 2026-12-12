@@ -83,10 +83,14 @@ export async function testRetail(base: string, owner: Pool, reader: Pool, passwo
   assert.deepEqual(Object.keys(publicProducts.products[0]).sort(), [
     "category",
     "description",
+    "description_ar",
+    "family",
     "id",
     "location",
     "name",
+    "name_ar",
     "price",
+    "shade",
     "stock",
   ]);
   for (const message of [
@@ -154,9 +158,13 @@ export async function testRetail(base: string, owner: Pool, reader: Pool, passwo
       (await owner.query("SELECT stock FROM products WHERE name='Palm A5 Notebook'")).rows[0].stock,
       22,
     );
+    await page.getByRole("button", { name: "العربية" }).tap();
+    await page.getByText("دفتر بالم A5", { exact: true }).waitFor();
+    await page.getByText("مدى", { exact: false }).waitFor();
     const pdf = await page.request.get(page.url() + "/pdf", { timeout: 60000 });
     assert.equal(pdf.status(), 200);
     assert.ok((await pdf.body()).toString("ascii", 0, 4) === "%PDF");
+    await page.getByRole("button", { name: "English" }).tap();
     const reference = await page.locator(".receipt-reference").innerText();
     assert.match(reference, /^POS-/);
     assert.ok(!page.url().includes(reference));
@@ -181,8 +189,14 @@ export async function testRetail(base: string, owner: Pool, reader: Pool, passwo
     await desk.getByRole("button", { name: "Sign in" }).click();
     await desk.waitForURL("**/admin");
     await desk.getByLabel("Record type").selectOption("products");
-    await desk.getByText("Palm A5 Notebook", { exact: true }).waitFor();
+    await desk.getByRole("button", { name: "العربية" }).click();
+    await desk.getByLabel("البحث في السجلات").fill("دفتر أطلس");
+    await desk.getByText("دفتر أطلس A5 · أسود", { exact: true }).waitFor();
     await desk.screenshot({ path: "reports/dashboard.png" });
+    await desk.getByLabel("البحث في السجلات").fill("دفتر بالم");
+    await desk.getByText("دفتر بالم A5", { exact: true }).waitFor();
+    await desk.getByRole("button", { name: "English" }).click();
+    await desk.locator("td:nth-child(2)", { hasText: "Palm A5 Notebook" }).waitFor();
     await desk.getByLabel("Search records").fill("Palm A5");
     await desk.getByText("Page 1 · 1 record").waitFor();
     await desk.getByRole("button", { name: "Edit", exact: true }).click();

@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BookCard from "./BookCard";
@@ -17,16 +18,20 @@ function AnswerText({ message }: { message: Message }) {
   // Isolate Latin catalog names, shelf codes and prices in RTL sentences.
   return (
     <div dir="rtl" lang="ar" className="arabic-answer">
-      {message.text.split("\n").map((line, index) => (
-        <p key={index}>
-          {line.split(" · ").map((part, i) => (
-            <span key={i}>
-              {i > 0 && " · "}
-              <bdi>{part}</bdi>
-            </span>
-          ))}
-        </p>
-      ))}
+      {message.text
+        .replace(/(\d) SAR\b/g, "$1 ر.س")
+        .replace(/Studio ([A-Z]\d+)/g, "ركن القرطاسية ‎$1")
+        .split("\n")
+        .map((line, index) => (
+          <p key={index}>
+            {line.split(" · ").map((part, i) => (
+              <span key={i}>
+                {i > 0 && " · "}
+                <bdi>{part}</bdi>
+              </span>
+            ))}
+          </p>
+        ))}
     </div>
   );
 }
@@ -43,6 +48,8 @@ function LibraryMark({ animated = false }: { animated?: boolean }) {
 }
 
 export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) => void }) {
+  const { ar, titleOf, t, problem } = useLanguage();
+
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -118,7 +125,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
   return (
     <section
       className={`chat-space${hasConversation ? " has-conversation" : ""}`}
-      aria-label="Library conversation"
+      aria-label={t("Library conversation")}
     >
       {hasConversation && (
         <div className="chat-toolbar">
@@ -126,18 +133,18 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M10 4v12M4 10h12" />
             </svg>
-            New chat
+            {t("New chat")}
           </button>
         </div>
       )}
       {!hasConversation && (
         <div className="chat-welcome">
           <LibraryMark />
-          <h2>A good book starts here.</h2>
+          <h2>{t("A good book starts here.")}</h2>
           <small>
-            Books & stationery · العربية والإنجليزية
+            {t("Books & stationery · العربية والإنجليزية")}
             <br />
-            Please keep personal details out of chat.
+            {t("Please keep personal details out of chat.")}
           </small>
         </div>
       )}
@@ -147,7 +154,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           className="conversation-history"
           ref={history}
           role="log"
-          aria-label="Messages"
+          aria-label={t("Messages")}
           aria-live="polite"
           aria-busy={busy}
           tabIndex={0}
@@ -160,7 +167,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
                 </div>
               )}
               <div className="message-content">
-                <span className="sr-only">{message.role === "user" ? "You: " : "Library: "}</span>
+                <span className="sr-only">{message.role === "user" ? t("You:") : t("Library:")}</span>
                 <AnswerText message={message} />
                 {message.products
                   ?.filter((p) => p.stock > 0)
@@ -172,11 +179,15 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
                     >
                       {/[\u0600-\u06ff]/.test(message.text) ? (
                         <span lang="ar" dir="rtl">
-                          شراء <bdi>{p.name}</bdi> · <bdi>{p.price} SAR</bdi> ←
+                          شراء <bdi>{p.name_ar || p.name}</bdi> ·{" "}
+                          <bdi>
+                            {p.price} {t("SAR")}
+                          </bdi>{" "}
+                          ←
                         </span>
                       ) : (
                         <>
-                          Buy {p.name} · {p.price} SAR →
+                          {t("Buy")} {(ar && p.name_ar) || p.name} · {p.price} {t("SAR →")}
                         </>
                       )}
                     </Link>
@@ -191,7 +202,10 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
                         disabled={busy}
                         onSelect={() => {
                           onSelectBook?.(book);
-                          void send({ selectedBookId: book.id }, `I'd like ${book.title}.`);
+                          void send(
+                            { selectedBookId: book.id },
+                            `I'd like ${titleOf(book.title)}{ar&&titleOf(book.title)!==book.title&&<small className="original" dir="auto">{book.title}</small>}.`,
+                          );
                         }}
                       />
                     ))}
@@ -203,7 +217,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           {busy && (
             <div className="thinking-state" role="status">
               <LibraryMark animated />
-              <span className="sr-only">Searching the library. Please wait.</span>
+              <span className="sr-only">{t("Searching the library. Please wait.")}</span>
             </div>
           )}
         </div>
@@ -212,7 +226,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
       <div className="composer-area">
         {error && (
           <p role="alert" className="chat-error">
-            {error}
+            {problem(error)}
           </p>
         )}
         <form
@@ -223,7 +237,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           }}
         >
           <label className="sr-only" htmlFor="question">
-            Your library question
+            {t("Your library question")}
           </label>
           <textarea
             id="question"
@@ -239,31 +253,31 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
               }
             }}
             maxLength={500}
-            placeholder="Ask the library…"
+            placeholder={t("Ask the library…")}
             autoComplete="off"
             readOnly={busy}
           />
           <button className="send-button" disabled={busy || !input.trim()} type="submit">
-            Send
+            {t("Send")}
           </button>
         </form>
         {!hasConversation && (
           <div className="starter-prompts">
             <button
               onClick={() =>
-                void send({ message: "Find books about programming" }, "Find books about programming")
+                void send({ message: t("Find books about programming") }, t("Find books about programming"))
               }
               disabled={busy}
             >
-              Find a book
+              {t("Find a book")}
             </button>
             <button
               onClick={() =>
-                void send({ message: "Show stationery under 10 SAR" }, "Show stationery under 10 SAR")
+                void send({ message: t("Show stationery under 10 SAR") }, t("Show stationery under 10 SAR"))
               }
               disabled={busy}
             >
-              Find supplies
+              {t("Find supplies")}
             </button>
           </div>
         )}

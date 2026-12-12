@@ -13,12 +13,16 @@ export async function migrate(client: Client | PoolClient) {
       await client.query(await readFile("database/circulation-seed.sql", "utf8"));
       changed = true;
     }
-    const checkout = await client.query("SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='sales' AND column_name='checkout_key'");
+    const checkout = await client.query(
+      "SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='sales' AND column_name='checkout_key'",
+    );
     if (!checkout.rowCount) {
       await client.query(await readFile("database/migrations/002-checkout.sql", "utf8"));
       changed = true;
     }
-    const returnDates = await client.query("SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='public_catalog' AND column_name='next_return_date'");
+    const returnDates = await client.query(
+      "SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='public_catalog' AND column_name='next_return_date'",
+    );
     if (!returnDates.rowCount) {
       await client.query(await readFile("database/migrations/003-public-return-dates.sql", "utf8"));
       changed = true;
@@ -28,7 +32,15 @@ export async function migrate(client: Client | PoolClient) {
       await client.query(await readFile("database/products-seed.sql", "utf8"));
       changed = true;
     }
-    await client.query(await readFile("database/refresh-descriptions.sql","utf8"));
+    const localized = await client.query(
+      "SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='products' AND column_name='name_ar'",
+    );
+    if (!localized.rowCount) {
+      await client.query(await readFile("database/migrations/005-localization.sql", "utf8"));
+      await client.query(await readFile("database/studio-seed.sql", "utf8"));
+      changed = true;
+    }
+    await client.query(await readFile("database/refresh-descriptions.sql", "utf8"));
     const permissions = await readFile("database/permissions.sql", "utf8");
     await client.query(permissions.replace(/^\s*(?:BEGIN|COMMIT);\s*$/gm, ""));
     await client.query("COMMIT");

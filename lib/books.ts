@@ -1,3 +1,5 @@
+import { titles } from "./arabic";
+import { normalize, topics } from "./search-language";
 import "server-only";
 import { database } from "./db";
 import type { Book } from "./types";
@@ -70,8 +72,18 @@ export async function findBooks(filters: CatalogSearch): Promise<Book[]> {
 }
 
 // Retain the existing public catalog API.
-export function searchBooks(query: string) {
-  return findBooks({ query });
+export async function searchBooks(query: string) {
+  const text = normalize(query);
+  const matches =
+    /[؀-ۿ]/.test(text) && Object.entries(titles).filter(([, title]) => normalize(title).includes(text));
+  if (matches && matches.length && !Object.hasOwn(topics, text))
+    return (
+      await database("public").query<Book>(
+        "SELECT * FROM public_catalog WHERE title=ANY($1) ORDER BY id LIMIT 50",
+        [matches.map(([name]) => name)],
+      )
+    ).rows;
+  return findBooks({ query: Object.hasOwn(topics, text) ? topics[text] : query });
 }
 export async function getBook(id: number): Promise<Book | undefined> {
   return (await database("public").query<Book>("SELECT * FROM public_catalog WHERE id=$1", [id])).rows[0];

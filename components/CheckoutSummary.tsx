@@ -1,7 +1,9 @@
+"use client";
+import { useLanguage } from "@/components/Language";
 import type { Product } from "@/lib/types";
 import ProductArt from "./ProductArt";
 import BookCover from "./BookCover";
-import { money, type CheckoutType } from "@/lib/checkout-types";
+import { type CheckoutType } from "@/lib/checkout-types";
 export default function CheckoutSummary({
   product,
   quantity = 1,
@@ -19,29 +21,33 @@ export default function CheckoutSummary({
   borrowDate?: string;
   dueDate?: string;
 }) {
+  const { ar, titleOf, money, locationOf, t } = useLanguage();
+
   return (
     <aside className="checkout-summary">
-      <h2>{type === "purchase" ? "Order summary" : "Borrowing summary"}</h2>
+      <h2>{type === "purchase" ? t("Order summary") : t("Borrowing summary")}</h2>
       <div className="checkout-book">
         {product ? <ProductArt name={title} /> : <BookCover title={title} />}
         <div>
-          <h3>{title}</h3>
-          <p>{type === "purchase" ? money(price) : "Free borrowing"}</p>
+          <h3>{(ar && product?.name_ar) || titleOf(title)}</h3>
+          <p>{type === "purchase" ? money(price) : t("Free borrowing")}</p>
           <p className="checkout-muted">
-            {product ? `${quantity} × ${product.name} · ${product.location}` : "One physical copy"}
+            {product
+              ? `${quantity} × ${(ar && product.name_ar) || product.name} · ${locationOf(product.location)}`
+              : t("One physical copy")}
           </p>
         </div>
       </div>
       {type === "borrowing" && (
         <dl className="checkout-facts">
-          <dt>Borrowing date</dt>
+          <dt>{t("Borrowing date")}</dt>
           <dd>{borrowDate}</dd>
-          <dt>Return date</dt>
+          <dt>{t("Return date")}</dt>
           <dd>{dueDate}</dd>
         </dl>
       )}
       <div className="checkout-total">
-        <span>Total</span>
+        <span>{t("Total")}</span>
         <strong>{money(type === "purchase" ? String(Number(price) * quantity) : "0")}</strong>
       </div>
     </aside>

@@ -1,3 +1,5 @@
+import {cookies} from "next/headers";
+import {translatedTitle} from "@/lib/arabic";
 import { rateLimit } from "@/lib/auth";
 import { conversation } from "@/lib/conversation";
 import { answerQuestion } from "@/lib/chat";
@@ -37,7 +39,7 @@ export async function POST(request: Request) {
       const book = await getBook(id);
       if (!book) throw new HttpError(404, "Book not found.");
       context.selectedId = id;
-      const answer = `Thanks for selecting ${book.title}! Would you like help finding another book?`;
+      const answer = (await cookies()).get("folio_lang")?.value==="ar"?`اخترت ${translatedTitle(book.title)}. تبي أساعدك في كتاب آخر؟`:`Thanks for selecting ${book.title}! Would you like help finding another book?`;
       return Response.json({ answer, books: [book] });
     }
     if (typeof body.message !== "string" || !body.message.trim() || body.message.length > 500)

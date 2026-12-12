@@ -1,3 +1,4 @@
+import { arabic, titles, translatedTitle } from "./arabic";
 import { normalize, budgetOf, supplies } from "./search-language";
 import "server-only";
 import { complete } from "./deepseek";
@@ -30,7 +31,8 @@ function describe(book: Book, ar: boolean, short: boolean) {
   const { title, price, available_count: available, next_return_date: date } = book;
   const held = book.copies.filter((c) => c.status !== "sold").length;
   const author = book.authors.join(", ") || (ar ? "غير مسجل" : "not recorded");
-  const genre = book.genre || (ar ? "غير مسجل" : "genre not recorded");
+  const genre =
+    (ar && book.genre && arabic(book.genre)) || book.genre || (ar ? "غير مسجل" : "genre not recorded");
   const sale = book.is_sellable ? price + " SAR" : ar ? "غير معروض للبيع" : "not for sale";
   const loan = book.is_borrowable
     ? ar
@@ -40,7 +42,7 @@ function describe(book: Book, ar: boolean, short: boolean) {
       ? "غير قابل للاستعارة"
       : "loan unavailable";
   const summary = ar
-    ? `${title} — ${author} · ${genre} · ${available} متاح من ${held} · ${sale} · ${loan}`
+    ? `${translatedTitle(title)} (${title}) — ${author} · ${genre} · ${available} متاح من ${held} · ${sale} · ${loan}`
     : `${title} — ${author} · ${genre} · ${available} available of ${held} held · ${sale} · ${loan}`;
   if (short) return summary;
   const shelves = [
@@ -67,7 +69,12 @@ function describe(book: Book, ar: boolean, short: boolean) {
       : "No expected return date recorded";
   const location = shelves.join(" · ") || (ar ? "غير متاح حالياً. " : "Unavailable now. ") + estimate;
   const publisher = book.publisher || (ar ? "غير مسجل" : "not recorded");
-  return [summary, location, (ar ? "الناشر " : "Publisher ") + publisher, book.description]
+  return [
+    summary,
+    location,
+    (ar ? "الناشر " : "Publisher ") + publisher,
+    ar && book.description ? arabic(book.description) : book.description,
+  ]
     .filter(Boolean)
     .join("\n");
 }
@@ -134,7 +141,16 @@ export async function answerQuestion(
       },
     };
   }
-  const { filters, position } = plan;
+  const { filters } = plan;
+  if (plan.intent === "products" && literal.intent === "products" && literal.filters.query)
+    filters.query = literal.filters.query;
+  let { position } = plan;
+  let exactProduct = false;
+  const colors =
+    /colou?rs?|الالوان|وش الوان|ايش الوان|بالوان|الوانه/.test(text) &&
+    !!previous.productIds?.length &&
+    !supplies(text)?.query;
+  if (colors && !["redirect", "safety", "end"].includes(plan.intent)) plan.intent = "products";
   const budget = budgetOf(text);
   if (budget) filters.max_price = budget.max;
   if (
@@ -171,16 +187,22 @@ export async function answerQuestion(
       SELECT title, product FROM (
         SELECT title, false AS product FROM public_catalog
         UNION ALL SELECT name, true FROM public_products
+        UNION ALL SELECT name_ar, true FROM public_products
       ) AS names WHERE length(title)>=4 AND strpos(lower($1),lower(title))>0
       ORDER BY length(title) DESC LIMIT 1`,
       [message],
     );
+    const arabicBook = ar && Object.entries(titles).find(([, title]) => text.includes(normalize(title)));
+    if (arabicBook && !rows.length) rows.push({ title: arabicBook[0], product: false });
     if (rows[0]?.product) {
+      exactProduct = true;
+      position = undefined;
       intent = "products";
       filters.query = rows[0].title;
     } else if (rows.length) {
       intent = "books";
       filters.title = rows[0].title;
+      position = undefined;
       // A title can contain “by” without naming an author.
       if (
         source === "local" &&
@@ -310,14 +332,14 @@ export async function answerQuestion(
     case "help":
       return finish(
         say(
-          "Drag the room or choose Browse titles. Select a book to buy, borrow or reserve it for a future date. Open Stationery for supplies. Complete the form, then download your receipt. Payments are simulated.",
-          "حرّك الغرفة أو افتح قائمة الكتب. اختر كتاباً للشراء أو الاستعارة أو الحجز بتاريخ مستقبلي. افتح القرطاسية للوازم، ثم أكمل النموذج وحمّل الإيصال. الدفع تجريبي.",
+          "Drag the room or choose Browse titles. Select a book to buy, borrow or reserve it for a future date. Open Stationery for supplies. Complete the form, then view your receipt. Payments are simulated.",
+          "حرّك الغرفة أو افتح قائمة الكتب. اختر كتاباً للشراء أو الاستعارة أو الحجز بتاريخ مستقبلي. افتح القرطاسية للوازم، ثم أكمل النموذج واطّلع على الإيصال. الدفع تجريبي.",
         ),
       );
     case "genres": {
       const genres = (await run({ name: "list_available_genres", args: {} })).genres ?? [];
       return finish(
-        say("Choose a section — ", "اختر قسماً — ") + genres.join(" · "),
+        say("Choose a section — ", "اختر قسماً — ") + (ar ? genres.map(arabic) : genres).join(" · "),
         [],
         undefined,
         genres,
@@ -357,11 +379,28 @@ export async function answerQuestion(
     products
       .map(
         (p, i) =>
-          `${i + 1}. ${p.name} · ${p.price} SAR · ${p.stock ? say(p.stock + " in stock", p.stock + " متوفر") : say("Out of stock", "نفد المخزون")} · ${p.location}`,
+          `${i + 1}. ${(ar && p.name_ar) || p.name} · ${p.price} SAR · ${p.stock ? say(p.stock + " in stock", p.stock + " متوفر") : say("Out of stock", "نفد المخزون")} · ${p.location}`,
       )
       .join("\n");
   const more = intent === "more";
-  if (intent === "products" && filters.query) {
+  if (colors && intent === "products" && !exactProduct) {
+    const id = position ? context.productIds?.[position - 1] : context.selectedProductId;
+    if (!id) return clarify();
+    const [prior] = await findProducts({ product_id: id });
+    if (!prior?.family) return clarify();
+    const variants = (await findProducts({ family: prior.family, available_only: true })).filter(
+      (p) => p.shade,
+    );
+    if (!variants.length)
+      return finish(
+        say("No in-stock colours are listed for this item.", "ما فيه ألوان متاحة مسجّلة لهذا المنتج."),
+      );
+    context.productIds = variants.map((p) => p.id);
+    context.selectedProductId = variants[0].id;
+    context.productFilters = { family: prior.family, available_only: true, limit: variants.length };
+    return finish(productList(variants), [], variants);
+  }
+  if (!exactProduct && intent === "products" && filters.query) {
     filters.query = filters.query
       .replace(/^(?:stationery|supplies|products?)$/i, "")
       .replace(
@@ -384,14 +423,20 @@ export async function answerQuestion(
       : undefined;
     if (detail && !product_id) return absent();
     const last = context.productFilters;
-    const preference = !detail && !more ? supplies(text) : undefined;
+    const preference = !exactProduct && !detail && !more ? supplies(text) : undefined;
     const count = preference?.count ?? 1;
     if (count > 1 && filters.max_price !== undefined)
       filters.max_price = Math.floor(Math.round(filters.max_price * 100) / count) / 100;
     if (preference?.bundle) {
       const items: Product[] = [];
       for (const query of preference.bundle.slice(0, 6)) {
-        const [item] = await findProducts({ query, cheapest: true, available_only: true, limit: 1 });
+        const [item] = await findProducts({
+          query,
+          shade: preference.bundleShade(query),
+          cheapest: true,
+          available_only: true,
+          limit: 1,
+        });
         if (!item && preference.alternatives) continue;
         if (!item) return finish(none);
         if (
@@ -436,12 +481,18 @@ export async function answerQuestion(
         ? { ...last, offset: (last?.offset ?? 0) + (last?.limit ?? 5), limit: filters.limit ?? 5 }
         : {
             ...filters,
+            shade: preference?.shade,
+            size: preference?.size,
             category: preference?.category,
-            cheapest: preference?.cheapest,
+            cheapest: preference?.cheapest || preference?.affordable,
             exclude: preference?.exclude,
             minimum: preference?.minimum,
-            available_only: filters.available_only || preference?.recommend || preference?.cheapest,
-            limit: filters.limit ?? (preference?.cheapest ? 1 : 5),
+            available_only:
+              filters.available_only ||
+              preference?.affordable ||
+              preference?.recommend ||
+              preference?.cheapest,
+            limit: exactProduct ? 1 : (filters.limit ?? (preference?.cheapest ? 1 : 5)),
           };
     const products = await findProducts(search);
     trace.push({ name: "search_products", args: search });

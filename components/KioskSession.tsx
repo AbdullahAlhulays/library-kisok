@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "@/components/Language";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -37,14 +38,17 @@ async function endVisit(notify = true) {
 }
 
 export function EndVisit({ label = "End visit" }: { label?: string }) {
+  const { t } = useLanguage();
   return (
     <button type="button" className="end-visit secondary" onClick={() => void endVisit()}>
-      {label}
+      {t(label)}
     </button>
   );
 }
 
 export default function KioskSession() {
+  const { t } = useLanguage();
+
   const path = usePathname();
   useEffect(() => {
     if (path !== "/" && !/^\/(checkout|receipts)\//.test(path)) return;
@@ -95,9 +99,9 @@ export default function KioskSession() {
   }, [path]);
   return (
     <div className="session-lock" role="status">
-      Clearing this visit…
+      {t("Clearing this visit…")}
       <br />
-      Please wait while the kiosk reconnects.
+      {t("Please wait while the kiosk reconnects.")}
     </div>
   );
 }

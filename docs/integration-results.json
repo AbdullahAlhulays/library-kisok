@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12T21:33:26.684Z",
+  "date": "2026-12-12T22:16:39.217Z",
   "passed": [
     "migration preserves existing copies and safely reruns; exactly 17 application tables",
     "circulation database rules, privacy and concurrent transactions",

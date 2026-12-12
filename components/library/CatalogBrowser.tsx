@@ -1,7 +1,8 @@
 "use client";
+import { LanguageSwitch, useLanguage } from "@/components/Language";
 import { useEffect, useRef, useState } from "react";
 import BookCover from "@/components/BookCover";
-import { money } from "@/lib/checkout-types";
+
 import type { Book } from "@/lib/types";
 export default function CatalogBrowser({
   books,
@@ -14,6 +15,8 @@ export default function CatalogBrowser({
   onSelect: (book: Book) => void;
   onClose: () => void;
 }) {
+  const { ar, titleOf, money, t } = useLanguage();
+
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     dialog.current?.showModal();
@@ -54,44 +57,56 @@ export default function CatalogBrowser({
     >
       <header>
         <div>
-          <p className="eyebrow">ON THE SHELVES</p>
-          <h2 id="catalog-title">{query.trim() ? "Search results" : "Available titles"}</h2>
+          <p className="eyebrow">{t("ON THE SHELVES")}</p>
+          <h2 id="catalog-title">{query.trim() ? t("Search results") : t("Available titles")}</h2>
         </div>
-        <button className="dialog-close" aria-label="Close catalog" onClick={() => dialog.current?.close()}>
+        <LanguageSwitch />
+        <button
+          className="dialog-close"
+          aria-label={t("Close catalog")}
+          onClick={() => dialog.current?.close()}
+        >
           ×
         </button>
       </header>
       <div className="book-search">
         <input
           type="search"
-          aria-label="Search books"
-          placeholder="Title, author, genre or ISBN"
+          aria-label={t("Search books")}
+          placeholder={t("Title, author, genre or ISBN")}
           value={query}
           maxLength={180}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button onClick={onShop}>Stationery</button>
+        <button onClick={onShop}>{t("Stationery")}</button>
       </div>
       <div className="catalog-titles">
         {visible.map((book) => (
           <button
             className="catalog-title"
             key={book.id}
-            aria-label={`View ${book.title}`}
+            aria-label={(ar ? "عرض " : "View ") + titleOf(book.title)}
             onClick={() => onSelect(book)}
           >
             <BookCover title={book.title} bookId={book.id} />
             <span>
-              <strong>{book.title}</strong>
-              <small>{book.authors.join(", ") || "Author not recorded"}</small>
-              <span>{book.available_count ? money(book.price) : "Unavailable"}</span>
+              <strong>
+                {titleOf(book.title)}
+                {ar && titleOf(book.title) !== book.title && (
+                  <small className="original" dir="auto">
+                    {book.title}
+                  </small>
+                )}
+              </strong>
+              <small>{book.authors.join(", ") || t("Author not recorded")}</small>
+              <span>{book.available_count ? money(book.price) : t("Unavailable")}</span>
             </span>
             <span aria-hidden="true">＋</span>
           </button>
         ))}
       </div>
       {!visible.length && (
-        <p role="status">{error ? "Search unavailable. Try again." : "No matching books."}</p>
+        <p role="status">{error ? t("Search unavailable. Try again.") : t("No matching books.")}</p>
       )}
     </dialog>
   );
