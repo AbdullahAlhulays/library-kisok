@@ -11,6 +11,7 @@ export type ConversationContext = {
   selectedId?: number;
   filters?: CatalogSearch;
   productIds?: number[];
+  selectedProductId?: number;
   productFilters?: import("./products").ProductSearch;
   countOffset?: number;
 };

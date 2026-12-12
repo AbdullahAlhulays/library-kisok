@@ -137,7 +137,7 @@ export async function answerQuestion(
     filters.max_price = Math.max(0, filters.max_price - 0.01);
   let { intent } = plan;
   // Ground explicit names independently of the model's distinction between a search and a follow-up.
-  if (!["end", "safety", "policy", "similar", "products", "redirect"].includes(intent)) {
+  if (!["end", "safety", "policy", "similar", "redirect"].includes(intent)) {
     const { rows } = await database("public").query<{ title: string }>(
       `
       SELECT title FROM public_catalog WHERE length(title)>=4 AND strpos(lower($1),lower(title))>0
@@ -147,6 +147,14 @@ export async function answerQuestion(
     if (rows.length) {
       intent = "books";
       filters.title = rows[0].title;
+      // A title can contain “by” without naming an author.
+      if (
+        source === "local" &&
+        filters.author &&
+        /\bby\b/i.test(rows[0].title) &&
+        !/\bby\b/i.test(message.toLowerCase().replace(rows[0].title.toLowerCase(), ""))
+      )
+        delete filters.author;
       delete filters.query;
     }
   }
@@ -330,7 +338,11 @@ export async function answerQuestion(
     "لم أجد نتائج مطابقة. جرّب عبارة أقصر أو تحقق من الإملاء.",
   );
   if (intent === "products" || ((detail || more) && context.productIds)) {
-    const product_id = detail ? context.productIds?.[(position ?? 1) - 1] : undefined;
+    const product_id = detail
+      ? position
+        ? context.productIds?.[position - 1]
+        : (context.selectedProductId ?? context.productIds?.[0])
+      : undefined;
     if (detail && !product_id) return absent();
     const last = context.productFilters;
     const search = detail
@@ -340,6 +352,7 @@ export async function answerQuestion(
         : { ...filters, limit: filters.limit ?? 5 };
     const products = await findProducts(search);
     trace.push({ name: "search_products", args: search });
+    context.selectedProductId = products[0]?.id;
     if (!detail) {
       context.productIds = products.map((p) => p.id);
       context.productFilters = search;
@@ -391,6 +404,7 @@ export async function answerQuestion(
   }
   context.filters = args;
   context.productIds = undefined;
+  context.selectedProductId = undefined;
   context.productFilters = undefined;
   context.results = books.map(({ id, title }) => ({ id, title }));
   context.selectedId = books[0]?.id;
