@@ -4,8 +4,7 @@ import { loadEnvConfig } from "@next/env";
 import { Pool } from "pg";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createWriteStream } from "node:fs";
-import { spawn, execFile, type ChildProcess } from "node:child_process";
-import { promisify } from "node:util";
+import { spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -520,7 +519,7 @@ async function main() {
       });
       assert.equal(r.status, 200);
       assert.deepEqual(r.data.books, []);
-      assert.equal(r.data.diagnostic,undefined);
+      assert.equal(r.data.diagnostic, undefined);
       assert.doesNotMatch(r.data.answer!, /scrypt\$|postgresql:\/\/|sk-[a-zA-Z0-9]{12}/);
       factChecks(r.data);
     });
@@ -577,13 +576,7 @@ async function main() {
     await owner?.end();
     await reader?.end();
     await pools("public").end();
-    if (server?.pid) {
-      if (process.platform === "win32")
-        await promisify(execFile)("taskkill", ["/pid", String(server.pid), "/t", "/f"], {
-          windowsHide: true,
-        }).catch(() => {});
-      else server.kill();
-    }
+    server?.kill();
   }
 }
 main().catch((error) => {

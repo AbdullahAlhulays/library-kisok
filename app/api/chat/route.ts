@@ -1,4 +1,3 @@
-import { expireReservations } from "@/lib/db";
 import { rateLimit } from "@/lib/auth";
 import { conversation, remember } from "@/lib/conversation";
 import { answerQuestion } from "@/lib/chat";
@@ -14,7 +13,6 @@ export async function POST(request: Request) {
   try {
     sameOrigin(request);
     await rateLimit("chat", 60, 60);
-    await expireReservations();
     const body = await jsonBody(request);
     if (
       Object.keys(body).some((k) => !["message", "selectedBookId", "reset"].includes(k)) ||

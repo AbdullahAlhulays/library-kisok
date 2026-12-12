@@ -22,7 +22,7 @@ const id: Field = {
   min: 1,
   max: 2147483647,
 };
-export const resources: Record<string, Resource> = {
+const catalog: Record<string, Resource> = {
   books: {
     fields: {
       title: requiredText,
@@ -101,23 +101,57 @@ export const resources: Record<string, Resource> = {
   roles: { admin: true, readOnly: true, fields: { name: requiredText } },
 };
 
-// API-only additions preserve the current staff UI until its separate redesign.
 export const apiResources: Record<string, Resource> = {
-  ...resources,
-  books: { fields: { ...resources.books.fields,
-    price: { type: "number", min: 0, max: 99999999.99, default: 49 },
-    is_borrowable: { type: "boolean", default: true },
-    is_sellable: { type: "boolean", default: true },
-  } },
-  clients: { fields: {
-    first_name: requiredText, last_name: requiredText, phone: requiredText, email: { type: "text" }, address: { type: "text" },
-  } },
-  borrowings: { methods: ["POST", "PUT"], fields: {
-    client_id: id, book_copy_id: id, borrow_date: { type: "date", required: true },
-    due_date: { type: "date", required: true }, returned_date: { type: "date" },
-    status: { type: "text", default: "reserved", choices: ["reserved", "borrowed", "returned", "cancelled"] },
-  } },
-  sales: { methods: ["POST"], fields: {
-    client_id: id, book_copy_id: id, sale_date: { type: "date" },
-  } },
+  ...catalog,
+  books: {
+    fields: {
+      ...catalog.books.fields,
+      price: { type: "number", min: 0, max: 99999999.99, default: 49 },
+      is_borrowable: { type: "boolean", default: true },
+      is_sellable: { type: "boolean", default: true },
+    },
+  },
+  products: {
+    fields: {
+      name: requiredText,
+      category: requiredText,
+      location: requiredText,
+      price: { type: "number", min: 0.01, max: 99999999.99, required: true },
+      stock: { type: "number", integer: true, min: 0, max: 2147483647, required: true },
+      description: requiredText,
+    },
+  },
+  product_sales: { readOnly: true, fields: {} },
+  clients: {
+    fields: {
+      first_name: requiredText,
+      last_name: requiredText,
+      phone: requiredText,
+      email: { type: "text" },
+      address: { type: "text" },
+    },
+  },
+  borrowings: {
+    methods: ["POST", "PUT"],
+    fields: {
+      client_id: id,
+      book_copy_id: id,
+      borrow_date: { type: "date", required: true },
+      due_date: { type: "date", required: true },
+      returned_date: { type: "date" },
+      status: {
+        type: "text",
+        default: "reserved",
+        choices: ["reserved", "borrowed", "returned", "cancelled"],
+      },
+    },
+  },
+  sales: {
+    methods: ["POST"],
+    fields: {
+      client_id: id,
+      book_copy_id: id,
+      sale_date: { type: "date" },
+    },
+  },
 };

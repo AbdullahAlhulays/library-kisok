@@ -1,17 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import BookCard from "./BookCard";
-import type { Book } from "@/lib/types";
+import type { Book, Product } from "@/lib/types";
 
-type Message = { role: "user" | "assistant"; text: string; books?: Book[] };
+type Message = { role: "user" | "assistant"; text: string; books?: Book[]; products?: Product[] };
 
 // Three book spines form the library's own mark and waiting animation.
 function LibraryMark({ animated = false }: { animated?: boolean }) {
   return (
-    <span
-      className={`library-mark${animated ? " is-thinking" : ""}`}
-      aria-hidden="true"
-    >
+    <span className={`library-mark${animated ? " is-thinking" : ""}`} aria-hidden="true">
       <span />
       <span />
       <span />
@@ -47,8 +45,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
     inFlight.current = true;
     setBusy(true);
     setError("");
-    if (label)
-      setMessages((previous) => [...previous, { role: "user", text: label }]);
+    if (label) setMessages((previous) => [...previous, { role: "user", text: label }]);
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -63,31 +60,30 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
       } else {
         setMessages((previous) => {
           const books: Book[] = data.books ?? [];
-          const repeatedBook = books.length === 1 && previous.some(
-            (message) => message.books?.some((book) => book.id === books[0].id),
-          );
+          const repeatedBook =
+            books.length === 1 &&
+            previous.some((message) => message.books?.some((book) => book.id === books[0].id));
           // Refresh existing cards with current catalog data without adding
           // another copy of the card for selection or a single-book follow-up.
           const latestBooks = new Map(books.map((book) => [book.id, book]));
-          const refreshed = previous.map((message) => message.books?.length
-            ? { ...message, books: message.books.map((book) => latestBooks.get(book.id) ?? book) }
-            : message);
+          const refreshed = previous.map((message) =>
+            message.books?.length
+              ? { ...message, books: message.books.map((book) => latestBooks.get(book.id) ?? book) }
+              : message,
+          );
           return [
             ...refreshed,
             {
               role: "assistant",
               text: data.answer,
+              products: data.products,
               books: body.selectedBookId !== undefined || repeatedBook ? [] : books,
             },
           ];
         });
       }
     } catch (error) {
-      setError(
-        error instanceof Error
-          ? error.message
-          : "Unable to send your question.",
-      );
+      setError(error instanceof Error ? error.message : "Unable to send your question.");
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -108,18 +104,8 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
     >
       {hasConversation && (
         <div className="chat-toolbar">
-          <button
-            className="new-chat"
-            disabled={busy}
-            onClick={() => void send({ reset: true })}
-          >
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-            >
+          <button className="new-chat" disabled={busy} onClick={() => void send({ reset: true })}>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M10 4v12M4 10h12" />
             </svg>
             New chat
@@ -130,6 +116,11 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
         <div className="chat-welcome">
           <LibraryMark />
           <h2>A good book starts here.</h2>
+          <small>
+            Books & stationery · العربية والإنجليزية
+            <br />
+            Please keep personal details out of chat.
+          </small>
         </div>
       )}
 
@@ -151,26 +142,30 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
                 </div>
               )}
               <div className="message-content">
-                <span className="sr-only">
-                  {message.role === "user" ? "You: " : "Library: "}
-                </span>
-                <p>{message.text}</p>
+                <span className="sr-only">{message.role === "user" ? "You: " : "Library: "}</span>
+                <p dir="auto">{message.text}</p>
+                {message.products
+                  ?.filter((p) => p.stock > 0)
+                  .map((p) => (
+                    <Link
+                      className="chat-product"
+                      key={p.id}
+                      href={`/checkout/${p.id}?type=purchase&item=product`}
+                    >
+                      Buy {p.name} · {p.price} SAR →
+                    </Link>
+                  ))}
                 {!!message.books?.length && (
                   <div className="book-grid">
                     {message.books.map((book, bookIndex) => (
                       <BookCard
                         key={book.id}
                         book={book}
-                        index={
-                          message.books!.length > 1 ? bookIndex : undefined
-                        }
+                        index={message.books!.length > 1 ? bookIndex : undefined}
                         disabled={busy}
                         onSelect={() => {
                           onSelectBook?.(book);
-                          void send(
-                            { selectedBookId: book.id },
-                            `I'd like ${book.title}.`,
-                          );
+                          void send({ selectedBookId: book.id }, `I'd like ${book.title}.`);
                         }}
                       />
                     ))}
@@ -182,9 +177,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           {busy && (
             <div className="thinking-state" role="status">
               <LibraryMark animated />
-              <span className="sr-only">
-                Searching the library. Please wait.
-              </span>
+              <span className="sr-only">Searching the library. Please wait.</span>
             </div>
           )}
         </div>
@@ -213,11 +206,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={(event) => {
-              if (
-                event.key === "Enter" &&
-                !event.shiftKey &&
-                !event.nativeEvent.isComposing
-              ) {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 submit();
               }
@@ -227,11 +216,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
             autoComplete="off"
             readOnly={busy}
           />
-          <button
-            className="send-button"
-            disabled={busy || !input.trim()}
-            type="submit"
-          >
+          <button className="send-button" disabled={busy || !input.trim()} type="submit">
             Send
           </button>
         </form>
@@ -239,10 +224,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           <div className="starter-prompts">
             <button
               onClick={() =>
-                void send(
-                  { message: "Find books about programming" },
-                  "Find books about programming",
-                )
+                void send({ message: "Find books about programming" }, "Find books about programming")
               }
               disabled={busy}
             >
@@ -250,14 +232,11 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
             </button>
             <button
               onClick={() =>
-                void send(
-                  { message: "What book would you suggest?" },
-                  "What book would you suggest?",
-                )
+                void send({ message: "Show stationery under 10 SAR" }, "Show stationery under 10 SAR")
               }
               disabled={busy}
             >
-              Suggest a read
+              Find supplies
             </button>
           </div>
         )}

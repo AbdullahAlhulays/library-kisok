@@ -87,7 +87,7 @@ export async function answerQuestion(
     products?: Product[],
     genres?: string[],
   ): ChatAnswer => {
-    if(source!=="guard") remember(context, message, answer);
+    if (source !== "guard") remember(context, message, answer);
     return { answer, books, products, genres, context, trace, source };
   };
   const redirect = () =>
@@ -120,7 +120,7 @@ export async function answerQuestion(
     literal.filters.query = "";
   if (
     literal.intent === "products" &&
-    (plan.intent!=="products" || !plan.filters.query) &&
+    (plan.intent !== "products" || !plan.filters.query) &&
     !["more", "detail", "help", "policy", "redirect"].includes(plan.intent)
   ) {
     plan = {
@@ -355,6 +355,11 @@ export async function answerQuestion(
     const book = (await run({ name: "get_book_details", args: { book_id: id } })).books?.[0];
     if (!book) return finish(none);
     context.selectedId = id;
+    if (
+      !book.available_count &&
+      (filters.available_only || /only if.*available|فقط إذا/.test(message.toLowerCase()))
+    )
+      return finish(describe(book, ar, false));
     return finish(describe(book, ar, false), [book]);
   }
   const last = context.filters;

@@ -1,5 +1,5 @@
 -- Baseline schema. Run npm run db:migrate after seeding to apply circulation
--- and checkout migrations and permissions, completing the 14-table schema.
+-- and checkout migrations and permissions, completing the 17-table schema.
 -- Run once on a fresh database as its non-application owner.
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;

@@ -66,7 +66,6 @@ export async function interpret(message: string, previous: ConversationContext, 
     selected: previous.results.findIndex((b) => b.id === previous.selectedId) + 1,
     products: previous.productIds?.length,
     filters: previous.productFilters ?? previous.filters,
-
   };
   if (Date.now() < retryAfter) throw new ProviderUnavailable();
   const result = await provider(
@@ -161,9 +160,9 @@ export function offlinePlan(message: string, context: ConversationContext): Plan
   const match = /\bby\s+([\p{L}]+(?:\s+[\p{L}]+)?)/u.exec(text);
   if (match) filters.author = match[1];
   const negative = /\b(?:but no|except|excluding|without)\s+([\p{L} ]+?)(?: books?)?$/u.exec(text);
-  if(negative) filters.exclude_genre=negative[1].trim();
+  if (negative) filters.exclude_genre = negative[1].trim();
   const words = text
-    .replace(negative?.[0]??"","")
+    .replace(negative?.[0] ?? "", "")
     .replace(match?.[0] ?? "", "")
     .replace(budget?.[0] ?? "", "")
     .replace(/in-stock|similar|alternatives?|collection/g, "")
@@ -178,7 +177,7 @@ export function offlinePlan(message: string, context: ConversationContext): Plan
       return true;
     })
     .join(" ");
-  const query = Object.hasOwn(terms,words)?terms[words]:words;
+  const query = Object.hasOwn(terms, words) ? terms[words] : words;
   const product =
     /\b(pens?|pencils?|erasers?|sharpeners?|notebooks?|paper|sticky notes?|markers?|highlighters?|bookmarks?|rulers?|folders?|binders?|stationery|products?|supplies|sketchbooks?|watercolou?rs?|charcoal)\b/.test(
       query,
