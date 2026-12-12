@@ -1,0 +1,80 @@
+# Presenting Folio Dune
+
+**A short introduction**
+
+“I built Folio Dune to show how a library can run lending and a small stationery counter from one kiosk. You can walk through the collection, ask in English or Arabic, and complete a simulated checkout. The interesting part is what happens if two visitors want the last item. PostgreSQL decides which purchase can finish, and the staff desk reflects that decision.”
+
+## A three-minute walkthrough
+
+1. Open the reading room. Drag to rotate, use the arrow controls or open **Find a book**. The room displays each currently available title once. Thousands of pixels of shelf art come from reusable geometry and locally generated covers. The list still works without 3D.
+2. Ask “Where is Python Programming?” and compare the answer to the shelf details. A title is the catalog description. A copy is a single object on a shelf. One title can have several copies, each with a different status.
+3. Choose **Borrow** for one to three days. A future start creates a reservation. The return day is exclusive, so a later reservation can begin on that date. Staff check out reserved copies, cancel reservations and record returns. A missed reservation is cancelled once its due date arrives, on the next catalog, circulation-management or checkout request after the 30-second sweep interval. Loans stay borrowed until returned.
+4. Open **Stationery**, pick a notebook and set a quantity. Use fictional contact details, select a simulated payment method and confirm. Download a private PDF or print it. Return to the library to clear the receipt cookie. The receipt screen also starts a two-minute timer. The QR code contains only a reference.
+5. Sign into **Staff Login** and search Products and Product Sales. Show how reducing the stock and retaining a record of what the customer paid are separate responsibilities.
+
+## Where the data goes
+
+Next.js sends React components to the browser. Requests go to route handlers under `app/api`. The browser never connects directly to PostgreSQL. During checkout, the server validates the request, checks the same-origin header and hashes a random checkout cookie. It sends the validated facts, a request UUID and hashes to one database function.
+
+For a book, the function locks an eligible copy. Constraints reject overlapping active date ranges and duplicate sales. Triggers synchronize the copy status and snapshot the sale price. For supplies, one conditional update subtracts units only when stock covers the order and the quoted price still matches. A waiting buyer sees the newly committed balance. If the sale insert fails, PostgreSQL rolls back the whole operation.
+
+The request UUID identifies one confirmation. A transaction lock serializes retries across book and product checkout. An identical retry from the same session gets the original reference. Changed details or a different session cause a conflict. Two intentionally different UUIDs are separate orders. Editing inventory also checks the previously displayed stock to avoid overwriting a recent sale.
+
+A phone number links a guest to an existing customer record. It never authorizes viewing that profile. The receipt uses details submitted for that transaction. The server checks both the reference and the cookie hash for HTML and PDF access, with a one-hour database limit.
+
+## Database map
+
+Every table uses `id` as the primary key except `book_authors`, which uses the pair of foreign keys, and `request_limits`, which uses `bucket`. The arrows below name the foreign key on the child table. Only Books can omit its publisher.
+
+```mermaid
+erDiagram
+  publishers o|--o{ books : publisher_id
+  books ||--o{ book_authors : book_id
+  authors ||--o{ book_authors : author_id
+  books ||--o{ book_copies : book_id
+  shelves ||--o{ book_copies : shelf_id
+  roles ||--o{ employees : role_id
+  employees ||--o| user_accounts : employee_id
+  publishers ||--o{ invoices : publisher_id
+  invoices ||--o{ invoice_items : invoice_id
+  books ||--o{ invoice_items : book_id
+  clients ||--o{ borrowings : client_id
+  book_copies ||--o{ borrowings : book_copy_id
+  clients ||--o{ sales : client_id
+  book_copies ||--o| sales : book_copy_id
+  clients ||--o{ product_sales : client_id
+  products ||--o{ product_sales : product_id
+  request_limits {
+    text bucket PK
+    int hits
+    timestamptz expires
+  }
+```
+
+| Table | What it represents |
+| --- | --- |
+| publishers | Publishing organizations and their private contact details |
+| books | One title or edition, with a price and lending and selling flags |
+| authors | People credited as writers |
+| book_authors | The link that lets a title have several writers and each writer have several titles |
+| shelves | Unique physical row and column pairs |
+| book_copies | Individually tracked books with a code, location and status |
+| clients | Guest contact records, unique by normalized phone number |
+| borrowings | Reservations, pickups, due dates, returns and cancellations |
+| sales | One permanent sale per physical copy, including its historical price |
+| products | Sale-only supplies with SAR price, stock and a short physical location |
+| product_sales | One product per order with quantity, original name, unit price, customer and receipt fields |
+| roles | Fixed administrator and librarian roles |
+| employees | Staff details and role assignment |
+| user_accounts | Staff authentication, salted scrypt hashes, active state and current session hash |
+| invoices | Confidential purchases from publishers |
+| invoice_items | Books, quantities and acquisition costs for each invoice |
+| request_limits | Expiring counters shared across restarts, separate from business records |
+
+The original 14 tables remain. The two retail tables use normal foreign keys. The seventeenth table stores operational counters. The existing book receipt JSON is a historical snapshot. Relationships remain in columns. A supply location is a label such as Studio B1, so a pen requires neither a book copy nor a lending record.
+
+## Who can do what
+
+Visitors can search public catalog views and confirm their own checkout. A librarian manages the catalog, author links, shelves, stock, clients and circulation. Both staff roles can record book sales and inspect transactions. Product sales originate at checkout. Admins alone manage employees, accounts, role assignments and confidential publisher invoices. The API rechecks each active staff session, then uses the matching database role. A new login replaces the previous session on that account.
+
+DeepSeek receives a question and limited public context. It proposes a structured intent. The server checks the allowed fields, ranges and types. Prices, stock, shelf positions and titles come from fixed parameterized queries using the public reader. Customer text and model output cannot choose SQL, modify stock or fetch a staff record. The server writes the answer from retrieved rows and known policy text. When the provider fails, local search uses catalog names, PostgreSQL similarity, simple language rules and a small Arabic vocabulary. Complex phrasing is a limitation.

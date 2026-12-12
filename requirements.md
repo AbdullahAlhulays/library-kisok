@@ -1,4 +1,6 @@
-# Library Kiosk requirements
+# Historical brief · pre-retail kiosk
+
+This document records the earlier scope for comparison. See [README](README.md) for the current release and [verification](VERIFICATION.md) for the evaluation.
 
 The current architecture is Next.js App Router, React, TypeScript, Tailwind, PostgreSQL and pg, with DeepSeek for language understanding and conversation. See README.md for setup, security and verification.
 

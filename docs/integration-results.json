@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12T20:44:01.574Z",
+  "passed": [
+    "migration preserves existing copies and safely reruns; exactly 17 application tables",
+    "circulation database rules, privacy and concurrent transactions",
+    "public DB role denied base and private tables",
+    "librarian DB role denied private tables",
+    "constraints prevent invalid quantities, missing books, duplicates, and history deletion",
+    "seed has multiple copies and correct availability",
+    "many-to-many author relationship",
+    "homepage renders kiosk and Staff Login",
+    "title typo, author, ISBN, and subject searches",
+    "direct public API requests denied all staff resources",
+    "valid staff login returns HttpOnly SameSite cookie",
+    "librarian API denied admin resources",
+    "librarian catalog create, read, update, delete",
+    "staff client/borrowing/sale API, returns, validation, immutable history and CSRF",
+    "admin acquisition invoice with multiple items; no credential hashes in JSON",
+    "cross-origin mutation rejected",
+    "account deactivation immediately revokes access",
+    "logout invalidates server session",
+    "direct chat validation, missing configuration and selection boundaries",
+    "cross-origin chat denied",
+    "real PostgreSQL tools: typo tolerance, combined filters, availability, exclusions and injection",
+    "expanded mock catalog is idempotent and preserves existing records",
+    "public inventory counts match base tables across all pages; expected returns use nearest active due date",
+    "retail inventory, checkout, privacy, dashboard and mobile studio",
+    "immersive room, real catalog, camera controls, accessible details, performance and WebGL fallback",
+    "complete checkout workflows, database updates, duplicates, authorization, QR, PDF and browser receipts"
+  ]
+}
