@@ -1,0 +1,10 @@
+import { completeCheckout } from "@/lib/checkout";
+import { fail, jsonBody, sameOrigin } from "@/lib/http";
+export const runtime = "nodejs";
+export async function POST(request: Request) {
+  try {
+    sameOrigin(request);
+    const reference = await completeCheckout(await jsonBody(request));
+    return Response.json({ reference, receipt_url: `/receipts/${reference}` }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) { return fail(error); }
+}

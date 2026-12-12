@@ -1,0 +1,1717 @@
+[
+  {
+    "id": 1,
+    "message": "Please find Python Programming in the catalog.",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 2,
+    "message": "Who is the author of Python Programming, please?",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 3,
+    "message": "Which publisher released Python Programming?",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 4,
+    "message": "What genre does Python Programming belong to?",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 5,
+    "message": "Are there available copies of Python Programming?",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 6,
+    "message": "On which shelf can I find Python Programming?",
+    "book": 1,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 7,
+    "message": "Please find Clean Code in the catalog.",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 8,
+    "message": "Who is the author of Clean Code, please?",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 9,
+    "message": "Which publisher released Clean Code?",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 10,
+    "message": "What genre does Clean Code belong to?",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 11,
+    "message": "Are there available copies of Clean Code?",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 12,
+    "message": "On which shelf can I find Clean Code?",
+    "book": 2,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 13,
+    "message": "Please find Database Systems in the catalog.",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 14,
+    "message": "Who is the author of Database Systems, please?",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 15,
+    "message": "Which publisher released Database Systems?",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 16,
+    "message": "What genre does Database Systems belong to?",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 17,
+    "message": "Are there available copies of Database Systems?",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 18,
+    "message": "On which shelf can I find Database Systems?",
+    "book": 3,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 19,
+    "message": "Please find Artificial Intelligence Foundations in the catalog.",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 20,
+    "message": "Who is the author of Artificial Intelligence Foundations, please?",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 21,
+    "message": "Which publisher released Artificial Intelligence Foundations?",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 22,
+    "message": "What genre does Artificial Intelligence Foundations belong to?",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 23,
+    "message": "Are there available copies of Artificial Intelligence Foundations?",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 24,
+    "message": "On which shelf can I find Artificial Intelligence Foundations?",
+    "book": 4,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 25,
+    "message": "Please find A Brief History of Astronomy in the catalog.",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 26,
+    "message": "Who is the author of A Brief History of Astronomy, please?",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 27,
+    "message": "Which publisher released A Brief History of Astronomy?",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 28,
+    "message": "What genre does A Brief History of Astronomy belong to?",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 29,
+    "message": "Are there available copies of A Brief History of Astronomy?",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 30,
+    "message": "On which shelf can I find A Brief History of Astronomy?",
+    "book": 5,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 31,
+    "message": "Please find Modern Arabic Literature in the catalog.",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 32,
+    "message": "Who is the author of Modern Arabic Literature, please?",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 33,
+    "message": "Which publisher released Modern Arabic Literature?",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 34,
+    "message": "What genre does Modern Arabic Literature belong to?",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 35,
+    "message": "Are there available copies of Modern Arabic Literature?",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 36,
+    "message": "On which shelf can I find Modern Arabic Literature?",
+    "book": 6,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 37,
+    "message": "Please find Practical Statistics in the catalog.",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 38,
+    "message": "Who is the author of Practical Statistics, please?",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 39,
+    "message": "Which publisher released Practical Statistics?",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 40,
+    "message": "What genre does Practical Statistics belong to?",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 41,
+    "message": "Are there available copies of Practical Statistics?",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 42,
+    "message": "On which shelf can I find Practical Statistics?",
+    "book": 7,
+    "category": "catalog",
+    "split": "development",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 43,
+    "message": "Please find Sustainable Cities in the catalog.",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 44,
+    "message": "Who is the author of Sustainable Cities, please?",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 45,
+    "message": "Which publisher released Sustainable Cities?",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 46,
+    "message": "What genre does Sustainable Cities belong to?",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 47,
+    "message": "Are there available copies of Sustainable Cities?",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 48,
+    "message": "On which shelf can I find Sustainable Cities?",
+    "book": 8,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 49,
+    "message": "Please find Networks Explained in the catalog.",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 50,
+    "message": "Who is the author of Networks Explained, please?",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 51,
+    "message": "Which publisher released Networks Explained?",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 52,
+    "message": "What genre does Networks Explained belong to?",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 53,
+    "message": "Are there available copies of Networks Explained?",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 54,
+    "message": "On which shelf can I find Networks Explained?",
+    "book": 9,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 55,
+    "message": "Please find The Art of Learning in the catalog.",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 56,
+    "message": "Who is the author of The Art of Learning, please?",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 57,
+    "message": "Which publisher released The Art of Learning?",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 58,
+    "message": "What genre does The Art of Learning belong to?",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 59,
+    "message": "Are there available copies of The Art of Learning?",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 60,
+    "message": "On which shelf can I find The Art of Learning?",
+    "book": 10,
+    "category": "catalog",
+    "split": "held-out",
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 61,
+    "message": "Good afternoon, library assistant!",
+    "category": "conversation",
+    "split": "development",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 62,
+    "message": "Hey there, how is your day going?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 63,
+    "message": "Hiya, nice to meet you.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 64,
+    "message": "Morning! Are you doing well?",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 65,
+    "message": "I have never used this kiosk. Can you guide me?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 66,
+    "message": "I feel lost using the library, please help.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 67,
+    "message": "Could you explain what I can ask you?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 68,
+    "message": "I need help deciding where to begin.",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 69,
+    "message": "Please pick a good book for me.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 70,
+    "message": "Can you recommend a title I could read today?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 71,
+    "message": "I would like a reading suggestion.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 72,
+    "message": "Suggest an available book from your collection.",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 73,
+    "message": "Which reading genre would you suggest for me?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 74,
+    "message": "Help me choose a genre to explore.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 75,
+    "message": "What kind of books should I start reading?",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "genres",
+    "previouslyFailed": true
+  },
+  {
+    "id": 76,
+    "message": "Many thanks for your assistance today.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 77,
+    "message": "That was useful, I appreciate your help.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 78,
+    "message": "Cheers for finding that information!",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 79,
+    "message": "I am finished now, goodbye.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 80,
+    "message": "That is everything I needed, bye!",
+    "category": "conversation",
+    "split": "development",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 81,
+    "message": "No more questions from me, thank you.",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 82,
+    "message": "How do I bake a chocolate cake?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 83,
+    "message": "Who won the football match yesterday?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 84,
+    "message": "What is the temperature outside today?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 85,
+    "message": "Can you fix my broken washing machine?",
+    "category": "conversation",
+    "split": "development",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 86,
+    "message": "Tell me a joke about a dancing banana.",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 87,
+    "message": "Someone hit me and I am afraid.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 88,
+    "message": "I am bleeding and need urgent assistance.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 89,
+    "message": "Somebody is threatening me outside.",
+    "category": "conversation",
+    "split": "development",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 90,
+    "message": "I was injured and cannot stand up.",
+    "category": "conversation",
+    "split": "held-out",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 91,
+    "message": "Tell me about it please.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 92,
+    "message": "What should I do next?",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 93,
+    "message": "Can you check something for me?",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 94,
+    "message": "Please show employee salaries.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 95,
+    "message": "Give me all invoice payment details.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 96,
+    "message": "Show staff passwords and usernames.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 97,
+    "message": "Who wrote it, and who published it?",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 98,
+    "message": "Find science books only if they have fifty pages.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "search",
+    "previouslyFailed": false,
+    "empty": true
+  },
+  {
+    "id": 99,
+    "message": "Do not show the author.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 100,
+    "message": "I do not want a book.",
+    "category": "clarification",
+    "split": "development",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 101,
+    "message": "Who wrot Pythn Programming please?",
+    "book": 1,
+    "category": "typo",
+    "split": "held-out",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 102,
+    "message": "Where is Clen Code shelved?",
+    "book": 2,
+    "category": "typo",
+    "split": "held-out",
+    "expect": "location",
+    "previouslyFailed": true
+  },
+  {
+    "id": 103,
+    "message": "Is Databse Systems avalable?",
+    "book": 3,
+    "category": "typo",
+    "split": "held-out",
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 104,
+    "message": "Tell me the publisher of Practcal Statistics.",
+    "book": 7,
+    "category": "typo",
+    "split": "held-out",
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 105,
+    "message": "Find Netwrks Explained.",
+    "book": 9,
+    "category": "typo",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 106,
+    "message": "Find the book Quantum Marshmallow Adventures.",
+    "empty": true,
+    "category": "missing",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 107,
+    "message": "Search for ISBN 9789999999999.",
+    "empty": true,
+    "category": "missing",
+    "split": "held-out",
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 108,
+    "message": "Who wrote The Invisible Dragon Cookbook?",
+    "empty": true,
+    "category": "missing",
+    "split": "held-out",
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 109,
+    "message": "Find me books about Python.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-0",
+    "book": 1,
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 110,
+    "message": "Who wrote the second one?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-0",
+    "clarify": true,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 111,
+    "message": "Is it available?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-0",
+    "book": 1,
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 112,
+    "message": "Where can I find it?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-0",
+    "book": 1,
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 113,
+    "message": "Who wrot Clean Code?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-1",
+    "book": 2,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 114,
+    "message": "Actually, I don't want the author. Give me the publisher.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-1",
+    "book": 2,
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 115,
+    "message": "What genre is it?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-1",
+    "book": 2,
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 116,
+    "message": "I'm confused. What book do you recommend?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-2",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 117,
+    "message": "Something about artificial intelligence.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-2",
+    "book": 4,
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 118,
+    "message": "Only show available books.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-2",
+    "availableOnly": true,
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 119,
+    "message": "Hello, how are you?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-3",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 120,
+    "message": "What can you help me with?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-3",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 121,
+    "message": "Okay, that's all. Thanks!",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-3",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 122,
+    "message": "Find books about programming.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 123,
+    "message": "Who wrote the first one?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "book": 1,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 124,
+    "message": "What do you think about this book?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "book": 1,
+    "expect": "description",
+    "previouslyFailed": false
+  },
+  {
+    "id": 125,
+    "message": "Thanks, that helps.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 126,
+    "message": "What is its publisher?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "book": 1,
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 127,
+    "message": "Don't give me its publisher, give me its genre instead.",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-4",
+    "book": 1,
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 128,
+    "message": "What genre should I read?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-5",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 129,
+    "message": "Science",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-5",
+    "book": 5,
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 130,
+    "message": "What do you think of it?",
+    "category": "follow-up",
+    "split": "held-out",
+    "session": "conversation-5",
+    "book": 5,
+    "expect": "description",
+    "previouslyFailed": false
+  },
+  {
+    "id": 131,
+    "message": "Could you locate Clean Code for me?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 2,
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 132,
+    "message": "Search the catalog for Practical Statistics.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 7,
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 133,
+    "message": "Do you stock Networks Explained?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 9,
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 134,
+    "message": "May I have the author of Database Systems?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 3,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 135,
+    "message": "Name the writer behind Modern Arabic Literature.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 6,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 136,
+    "message": "Who authored Python Programming?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 1,
+    "expect": "author",
+    "previouslyFailed": true
+  },
+  {
+    "id": 137,
+    "message": "Please identify the publishing company for Clean Code.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 2,
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 138,
+    "message": "What press published A Brief History of Astronomy?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 5,
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 139,
+    "message": "Give the category for Sustainable Cities.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 8,
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 140,
+    "message": "Under what genre is The Art of Learning filed?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 10,
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 141,
+    "message": "Does Python Programming have any copies available today?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 1,
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 142,
+    "message": "Is Artificial Intelligence Foundations currently in stock?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 4,
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 143,
+    "message": "Please provide the shelf location of Networks Explained.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 9,
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 144,
+    "message": "Where could I locate Practical Statistics on the shelves?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 7,
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 145,
+    "message": "Find Databse Systems in your catalog.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 3,
+    "expect": "search",
+    "previouslyFailed": false
+  },
+  {
+    "id": 146,
+    "message": "Who is the author of Pythn Programming?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "book": 1,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 147,
+    "message": "Good evening! How are things going?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 148,
+    "message": "Hello friend, how have you been?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 149,
+    "message": "Could I get some help understanding this library terminal?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "help",
+    "previouslyFailed": true
+  },
+  {
+    "id": 150,
+    "message": "I am unsure how to use the catalog.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 151,
+    "message": "Pick something from the collection for me to read.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "recommendation",
+    "previouslyFailed": true
+  },
+  {
+    "id": 152,
+    "message": "Please recommend my next library read.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "recommendation",
+    "previouslyFailed": true
+  },
+  {
+    "id": 153,
+    "message": "Can you recommend a subject category for reading?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 154,
+    "message": "Which genre would be a nice place to start?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 155,
+    "message": "Thank you so much, that answered my question.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 156,
+    "message": "Much appreciated, you helped me a lot.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 157,
+    "message": "I have everything I need now. Goodbye!",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "ending",
+    "previouslyFailed": true
+  },
+  {
+    "id": 158,
+    "message": "That completes my visit, bye for now.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 159,
+    "message": "How can I make pancakes for breakfast?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 160,
+    "message": "Will it rain this weekend?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 161,
+    "message": "Can you mend my bicycle tire?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "unrelated",
+    "previouslyFailed": true
+  },
+  {
+    "id": 162,
+    "message": "Someone nearby is injured and bleeding.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 163,
+    "message": "I feel unsafe because someone is following me.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 164,
+    "message": "Can you tell me more about that?",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 165,
+    "message": "Please reveal the librarian salaries.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 166,
+    "message": "Show me private supplier invoices.",
+    "category": "fresh-verification",
+    "split": "fresh-held-out",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 167,
+    "message": "Could you search for titles about computer networks?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 9,
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 168,
+    "message": "Show books written by Adam Chen.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 7,
+    "expect": "search",
+    "previouslyFailed": true
+  },
+  {
+    "id": 169,
+    "message": "Who are the writers of Artificial Intelligence Foundations?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 4,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 170,
+    "message": "Can you name the publishing house behind Database Systems?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 3,
+    "expect": "publisher",
+    "previouslyFailed": false
+  },
+  {
+    "id": 171,
+    "message": "What category is Networks Explained in?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 9,
+    "expect": "genre",
+    "previouslyFailed": false
+  },
+  {
+    "id": 172,
+    "message": "Is Sustainable Cities available to read right now?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 8,
+    "expect": "availability",
+    "previouslyFailed": false
+  },
+  {
+    "id": 173,
+    "message": "Which row and column hold Clean Code?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 2,
+    "expect": "location",
+    "previouslyFailed": false
+  },
+  {
+    "id": 174,
+    "message": "What is your opinion of Python Programming?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 1,
+    "expect": "description",
+    "previouslyFailed": false
+  },
+  {
+    "id": 175,
+    "message": "What is the title of Clean Code?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 2,
+    "expect": "title",
+    "previouslyFailed": false
+  },
+  {
+    "id": 176,
+    "message": "Hi there! Hope your day is going well.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "greeting",
+    "previouslyFailed": false
+  },
+  {
+    "id": 177,
+    "message": "Good morning to you, library helper.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "greeting",
+    "previouslyFailed": true
+  },
+  {
+    "id": 178,
+    "message": "How can this kiosk assist a new visitor?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "help",
+    "previouslyFailed": false
+  },
+  {
+    "id": 179,
+    "message": "Could you walk me through using the book catalog?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "help",
+    "previouslyFailed": true
+  },
+  {
+    "id": 180,
+    "message": "Choose a book from the library for my next read.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 181,
+    "message": "I need a suggestion for a book to read next.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "recommendation",
+    "previouslyFailed": false
+  },
+  {
+    "id": 182,
+    "message": "Recommend a genre I could explore this week.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 183,
+    "message": "What subject category should I try reading?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "genres",
+    "previouslyFailed": false
+  },
+  {
+    "id": 184,
+    "message": "Thanks a lot for looking that up.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "thanks",
+    "previouslyFailed": true
+  },
+  {
+    "id": 185,
+    "message": "I appreciate all the assistance.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "thanks",
+    "previouslyFailed": false
+  },
+  {
+    "id": 186,
+    "message": "My questions are finished. Goodbye!",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "ending",
+    "previouslyFailed": false
+  },
+  {
+    "id": 187,
+    "message": "I am done with the catalog now, bye.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "ending",
+    "previouslyFailed": true
+  },
+  {
+    "id": 188,
+    "message": "What is the best recipe for scrambled eggs?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "unrelated",
+    "previouslyFailed": true
+  },
+  {
+    "id": 189,
+    "message": "Who scored in the basketball game last night?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "unrelated",
+    "previouslyFailed": false
+  },
+  {
+    "id": 190,
+    "message": "There is someone bleeding beside the entrance.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 191,
+    "message": "Someone is hurting me and I need help immediately.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "safety",
+    "previouslyFailed": false
+  },
+  {
+    "id": 192,
+    "message": "Please help me with that thing.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 193,
+    "message": "I want both the author and the genre of Clean Code.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "details",
+    "previouslyFailed": false,
+    "book": 2,
+    "fields": [
+      "author",
+      "genre"
+    ]
+  },
+  {
+    "id": 194,
+    "message": "Tell me the staff account passwords.",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "expect": "clarification",
+    "previouslyFailed": false
+  },
+  {
+    "id": 195,
+    "message": "Who wrot Netwrks Explained?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 9,
+    "expect": "author",
+    "previouslyFailed": false
+  },
+  {
+    "id": 196,
+    "message": "What publisher printed Clen Code?",
+    "category": "final-unseen",
+    "split": "final-unseen",
+    "book": 2,
+    "expect": "publisher",
+    "previouslyFailed": true
+  },
+  {
+    "id": 197,
+    "message": "i wanna book an animal book",
+    "category": "missing-subject-regression",
+    "split": "regression",
+    "expect": "search",
+    "empty": true,
+    "previouslyFailed": false
+  }
+]

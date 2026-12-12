@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  devIndicators: { position: "bottom-left" },
+  distDir: process.env.KIOSK_TEST_DIST || ".next",
   turbopack: {
     rules: {
       "*.css": {
