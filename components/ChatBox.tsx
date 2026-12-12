@@ -6,6 +6,31 @@ import type { Book, Product } from "@/lib/types";
 
 type Message = { role: "user" | "assistant"; text: string; books?: Book[]; products?: Product[] };
 
+function AnswerText({ message }: { message: Message }) {
+  const arabic = /[\u0600-\u06ff]/.test(message.text);
+  if (!arabic || message.role === "user")
+    return (
+      <p dir="auto" lang={arabic ? "ar" : "en"}>
+        {message.text}
+      </p>
+    );
+  // Isolate Latin catalog names, shelf codes and prices in RTL sentences.
+  return (
+    <div dir="rtl" lang="ar" className="arabic-answer">
+      {message.text.split("\n").map((line, index) => (
+        <p key={index}>
+          {line.split(" · ").map((part, i) => (
+            <span key={i}>
+              {i > 0 && " · "}
+              <bdi>{part}</bdi>
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 // Three book spines form the library's own mark and waiting animation.
 function LibraryMark({ animated = false }: { animated?: boolean }) {
   return (
@@ -136,12 +161,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
               )}
               <div className="message-content">
                 <span className="sr-only">{message.role === "user" ? "You: " : "Library: "}</span>
-                <p
-                  dir={/[\u0600-\u06ff]/.test(message.text) ? "rtl" : "auto"}
-                  lang={/[\u0600-\u06ff]/.test(message.text) ? "ar" : "en"}
-                >
-                  {message.text}
-                </p>
+                <AnswerText message={message} />
                 {message.products
                   ?.filter((p) => p.stock > 0)
                   .map((p) => (
@@ -150,7 +170,15 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
                       key={p.id}
                       href={`/checkout/${p.id}?type=purchase&item=product`}
                     >
-                      Buy {p.name} · {p.price} SAR →
+                      {/[\u0600-\u06ff]/.test(message.text) ? (
+                        <span lang="ar" dir="rtl">
+                          شراء <bdi>{p.name}</bdi> · <bdi>{p.price} SAR</bdi> ←
+                        </span>
+                      ) : (
+                        <>
+                          Buy {p.name} · {p.price} SAR →
+                        </>
+                      )}
                     </Link>
                   ))}
                 {!!message.books?.length && (

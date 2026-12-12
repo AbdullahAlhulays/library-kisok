@@ -561,3 +561,19 @@ body[data-locked] .session-lock {
     display: none;
   }
 }
+
+.arabic-answer {
+  text-align: right;
+  line-height: 1.8;
+}
+.arabic-answer p + p {
+  margin-top: 8px;
+}
+.arabic-answer bdi {
+  display: inline-block;
+  max-width: 100%;
+}
+.chat-product span[lang="ar"] {
+  display: block;
+  text-align: right;
+}

@@ -60,7 +60,9 @@ export async function testKiosk(base: string) {
     assert.equal(await name.inputValue(), "");
     assert.equal(await page.getByLabel("Email address", { exact: true }).inputValue(), "");
     await name.fill("Another Visitor");
+    const abandoned = page.waitForResponse((r) => r.request().method() === "DELETE");
     await page.goBack();
+    assert.equal((await abandoned).status(), 200);
     await page.waitForURL(base + "/");
     assert.doesNotMatch(
       await page.locator("body").innerText(),

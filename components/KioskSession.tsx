@@ -14,6 +14,7 @@ async function endVisit(notify = true) {
   document.body.dataset.locked = "true";
   sessionStorage.setItem(pending, "1");
   sessionStorage.removeItem("folio-active");
+  sessionStorage.removeItem("folio-checkout");
   for (const key of Object.keys(sessionStorage))
     if (key.startsWith("checkout:")) sessionStorage.removeItem(key);
   if (notify && "BroadcastChannel" in window) {
@@ -47,7 +48,8 @@ export default function KioskSession() {
   const path = usePathname();
   useEffect(() => {
     if (path !== "/" && !/^\/(checkout|receipts)\//.test(path)) return;
-    if (sessionStorage.getItem(pending)) {
+    if (path !== "/") sessionStorage.setItem("folio-checkout", "1");
+    if (sessionStorage.getItem(pending) || (path === "/" && sessionStorage.getItem("folio-checkout"))) {
       void endVisit();
       return;
     }
