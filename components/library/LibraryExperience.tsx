@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { EndVisit } from "../KioskSession";
 import Link from "next/link";
 import LibraryBrand from "@/components/LibraryBrand";
 import type { Book } from "@/lib/types";
@@ -100,13 +101,16 @@ export default function LibraryExperience() {
             Stationery
           </button>
         </nav>
-        <Link href="/login" className="staff-link">
-          Staff Login{" "}
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-            <rect x="4" y="8" width="12" height="9" rx="2" />
-            <path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8" />
-          </svg>
-        </Link>
+        <section className="session-actions">
+          <EndVisit />
+          <Link href="/login" className="staff-link">
+            Staff Login{" "}
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+              <rect x="4" y="8" width="12" height="9" rx="2" />
+              <path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8" />
+            </svg>
+          </Link>
+        </section>
       </header>
       {error && books && (
         <div className="library-notice" role="alert">

@@ -14,7 +14,7 @@ async function main() {
       ? { connectionString: SETUP_DATABASE_URL }
       : {
           host: "127.0.0.1",
-          port: 55433,
+          port: Number(process.env.KIOSK_LOCAL_PORT || 55433),
           database: "library_kiosk",
           user: "local_owner",
           password: JSON.parse(await readFile(".cache/local-database.json", "utf8")).ownerPassword,

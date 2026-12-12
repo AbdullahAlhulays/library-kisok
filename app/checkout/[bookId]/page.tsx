@@ -1,5 +1,5 @@
 import { findProducts } from "@/lib/products";
-import Link from "next/link";
+import { EndVisit } from "@/components/KioskSession";
 import { notFound } from "next/navigation";
 import { getBook } from "@/lib/books";
 import Checkout from "@/components/Checkout";
@@ -28,8 +28,8 @@ export default async function CheckoutPage({
     return (
       <main className="checkout-shell">
         <header className="checkout-header">
-          <LibraryBrand />
-          <Link href="/">Back to Library</Link>
+          <LibraryBrand linked={false} />
+          <EndVisit />
         </header>
         {product.stock < units ? (
           <p role="alert">There are only {product.stock} left. Please choose another quantity.</p>
@@ -49,14 +49,14 @@ export default async function CheckoutPage({
   return (
     <main className="checkout-shell">
       <header className="checkout-header">
-        <LibraryBrand />
-        <Link href="/">Back to Library</Link>
+        <LibraryBrand linked={false} />
+        <EndVisit />
       </header>
       {!eligible || !book.available_count ? (
         <section className="checkout-panel">
           <h1>This book is unavailable.</h1>
           <p>Please return to the library and choose another book.</p>
-          <Link href="/">Return to Library</Link>
+          <EndVisit label="Return to Library" />
         </section>
       ) : (
         <Checkout book={book} type={type} />

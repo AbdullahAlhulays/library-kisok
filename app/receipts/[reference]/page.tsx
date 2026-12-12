@@ -20,7 +20,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ refere
   return (
     <main className="receipt-shell">
       <ReceiptDocument receipt={receipt} qr={qr} />
-      <ReceiptActions reference={reference} />
+      <ReceiptActions shared={process.env.KIOSK_SHARED_DEVICE === "1"} />
     </main>
   );
 }

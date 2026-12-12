@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+
 import type { Product } from "@/lib/types";
 import { calendarDate, paymentMethods, type CheckoutType, type ClientDetails } from "@/lib/checkout-types";
 import ClientInformation from "./ClientInformation";
@@ -15,7 +15,7 @@ export default function Checkout({
   book: { title: string; id: number; price: string; product?: Product; quantity?: number };
   type: CheckoutType;
 }) {
-  const router = useRouter();
+
   const [client, setClient] = useState<ClientDetails>(emptyClient);
   const [step, setStep] = useState<"details" | "payment">("details");
   const [method, setMethod] = useState("");
@@ -82,7 +82,7 @@ export default function Checkout({
         throw new Error(result.error || "Checkout could not be completed.");
       }
       sessionStorage.removeItem(`checkout:${book.product ? "retail" : "book"}:${type}:${book.id}`);
-      router.replace(result.receipt_url);
+      window.location.replace("/receipts/current");
     } catch (error) {
       setError(error instanceof Error ? error.message : "Connection interrupted. Try confirming again.");
       sending.current = false;
@@ -128,7 +128,7 @@ export default function Checkout({
           {busy ? (
             <ProcessingState purchase={type === "purchase"} />
           ) : step === "details" ? (
-            <form onSubmit={submit}>
+            <form autoComplete="off" onSubmit={submit}>
               <ClientInformation details={client} />
               {type === "borrowing" && (
                 <fieldset className="client-fields">

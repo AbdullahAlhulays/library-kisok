@@ -1,3 +1,4 @@
+import { testKiosk } from "./kiosk-test";
 import { testRetail } from "./retail-test";
 // Isolated real PostgreSQL + Next.js test. Never uses your configured database.
 import EmbeddedPostgres from "embedded-postgres";
@@ -93,6 +94,7 @@ async function main() {
     );
     const env = {
       ...process.env,
+      KIOSK_SHARED_DEVICE:"0",
       KIOSK_TEST_DIST: ".cache/next-test",
       DeepSeek_API: "",
       KIOSK_INTERNAL_ORIGIN: base,
@@ -613,6 +615,8 @@ async function main() {
       "public inventory counts match base tables across all pages; expected returns use nearest active due date",
       () => {},
     );
+    await testKiosk(base);
+    check("shared kiosk reset, old chat cookie, inactivity, failed reset retry and Back navigation",()=>{});
     await testRetail(base, owner, reader, adminPassword);
     check("retail inventory, checkout, privacy, dashboard and mobile studio", () => {});
     await testLibrary(base, reader);

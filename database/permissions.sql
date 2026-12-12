@@ -84,4 +84,16 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION set_staff_session(integer,text,text), session_identity(text), sign_out(text), take_request(text,integer,integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION set_staff_session(integer,text,text), session_identity(text), sign_out(text), take_request(text,integer,integer), expire_reservations() TO kiosk_auth;
+-- A checkout token is allowed only while its short-lived entry exists.
+-- Use the existing expiry index and cleanup instead of retaining visitor identities.
+CREATE OR REPLACE FUNCTION checkout_session_valid(token_hash text) RETURNS boolean
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT EXISTS(SELECT FROM public.request_limits WHERE bucket='checkout-session:'||token_hash AND expires>now())
+$$;
+CREATE OR REPLACE FUNCTION close_checkout_session(token_hash text) RETURNS void
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ DELETE FROM public.request_limits WHERE bucket='checkout-session:'||token_hash
+$$;
+REVOKE ALL ON FUNCTION checkout_session_valid(text),close_checkout_session(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION checkout_session_valid(text),close_checkout_session(text) TO kiosk_auth;
 COMMIT;

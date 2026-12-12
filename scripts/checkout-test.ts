@@ -134,7 +134,8 @@ export async function testCheckout(base: string, owner: Pool, auth: Pool, reader
       await page.waitForURL('**/receipts/*',{timeout:30000});
       assert.ok(Date.now()-started>=2900,'Processing state must last three seconds');
       assert.equal(confirmations,1);
-      const reference = page.url().split('/').at(-1)!;
+      assert.equal(page.url(),base+'/receipts/current');
+      const reference = await page.locator('.receipt-reference').innerText();
       await page.getByRole('heading',{name:'Client information',exact:true}).waitFor();
       await page.getByText('Browser \u0627\u0644\u0639\u0645\u064a\u0644',{exact:false}).waitFor();
       assert.ok((await owner.query(`SELECT 1 FROM ${type==='purchase'?'sales':'borrowings'} WHERE reference=$1`,[reference])).rowCount);

@@ -148,7 +148,7 @@ export async function testRetail(base: string, owner: Pool, reader: Pool, passwo
     await page.getByText("Continue to payment").tap();
     await page.getByLabel("Mada", { exact: true }).check();
     await page.getByText("Confirm simulated purchase").tap();
-    await page.waitForURL("**/receipts/POS-*");
+    await page.waitForURL("**/receipts/current");
     await page.getByText("Palm A5 Notebook", { exact: true }).waitFor();
     assert.equal(
       (await owner.query("SELECT stock FROM products WHERE name='Palm A5 Notebook'")).rows[0].stock,
@@ -157,8 +157,21 @@ export async function testRetail(base: string, owner: Pool, reader: Pool, passwo
     const pdf = await page.request.get(page.url() + "/pdf", { timeout: 60000 });
     assert.equal(pdf.status(), 200);
     assert.ok((await pdf.body()).toString("ascii", 0, 4) === "%PDF");
+    const reference = await page.locator(".receipt-reference").innerText();
+    assert.match(reference, /^POS-/);
+    assert.ok(!page.url().includes(reference));
+    const saved = (await page.context().cookies()).map((c) => c.name + "=" + c.value).join("; ");
     await page.getByRole("button", { name: "Return to Library" }).tap();
     await page.waitForURL(base + "/");
+    for (const path of ["/receipts/current", "/receipts/" + reference, "/receipts/" + reference + "/pdf"]) {
+      assert.equal((await page.request.get(base + path)).status(), 404);
+      assert.equal((await fetch(base + path, { headers: { Cookie: saved } })).status, 404);
+    }
+    assert.ok(
+      !(await page.context().cookies()).some((c) =>
+        ["checkout_session", "kiosk_session", "folio_receipt"].includes(c.name),
+      ),
+    );
     await page.close();
     console.log("PASS mobile touch, no WebGL, out of stock, two-unit sale and PDF");
     const desk = await browser.newPage({ viewport: { width: 1440, height: 960 } });

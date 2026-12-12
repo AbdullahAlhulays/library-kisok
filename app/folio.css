@@ -495,3 +495,69 @@
     padding-top: 7px;
   }
 }
+
+.session-lock,
+body[data-locked] > :not(.session-lock) {
+  display: none !important;
+}
+body[data-locked] .session-lock {
+  display: grid !important;
+  place-content: center;
+  height: 100dvh;
+  text-align: center;
+  color: #124b42;
+}
+.session-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  pointer-events: auto;
+}
+.session-actions .end-visit {
+  border: 1px solid #d5c9b4;
+  background: #fffaf1;
+  color: #124b42;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+.message-content p[lang="ar"] {
+  text-align: right;
+  line-height: 1.8;
+}
+@media (max-width: 930px) {
+  .session-actions {
+    gap: 3px;
+  }
+  .session-actions .staff-link,
+  .session-actions .end-visit {
+    font-size: 12px;
+    padding: 6px 9px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 390px) {
+  .library-header {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .library-header .checkout-brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .library-header .checkout-brand small {
+    font-size: 6px;
+    letter-spacing: 0.5px;
+  }
+  .library-header > div {
+    padding-right: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .library-header .checkout-brand span {
+    display: none;
+  }
+}

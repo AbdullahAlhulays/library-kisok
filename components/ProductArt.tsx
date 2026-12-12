@@ -7,7 +7,35 @@ export default function ProductArt({ name }: { name: string }) {
   const palette = [coral, gold, "#379585", "#526491", ink];
   const color = palette[name.length % palette.length];
   let art;
-  if (!/sharpener/i.test(name) && /pen|marker|highlighter|charcoal/i.test(name)) {
+  if (/sharpener/i.test(name))
+    art = (
+      <g transform="rotate(-21 80 60)">
+        <rect x="41" y="34" width="78" height="63" rx="9" fill="#aa7021" />
+        <rect x="41" y="24" width="78" height="59" rx="9" fill={gold} />
+        <path d="M52 33h56v39H52Z" fill="#d38b2e" />
+        <path d="M52 33h57L97 52H52Z" fill={cream} />
+        <circle cx="78" cy="42" r="6" fill={ink} />
+        <path d="M74 42h8" stroke="white" />
+        <ellipse cx="41" cy="60" rx="6" ry="14" fill={ink} />
+      </g>
+    );
+  else if (/marker|highlighter/i.test(name))
+    art = (
+      <g transform="rotate(16 80 60)">
+        {(/marker/i.test(name)
+          ? [ink, coral, "#416899"]
+          : ["#fcc55b", "#f99a97", "#6fc2af", "#aa92cd"]
+        ).map((c, i) => (
+          <g key={i} transform={`translate(${36 + 23 * i},10)`}>
+            <rect width="20" height="93" rx="5" fill={c} />
+            <rect y="26" width="20" height="61" rx="2" fill={cream} />
+            <path d="M4 69V38M8 77V38" stroke={c} strokeWidth="2" />
+            <path d="M4 5v15" stroke="white" opacity=".55" strokeWidth="3" />
+          </g>
+        ))}
+      </g>
+    );
+  else if (/pen|charcoal/i.test(name)) {
     const single = / pen$/i.test(name);
     art = (
       <g transform="rotate(22 80 60)">
@@ -55,12 +83,12 @@ export default function ProductArt({ name }: { name: string }) {
         <circle cx="85" cy="34" r="11" fill={gold} />
       </g>
     );
-  else if (/eraser|sharpener/i.test(name))
+  else if (/eraser/i.test(name))
     art = (
       <g transform="rotate(-20 80 60)">
         <rect x="30" y="38" width="100" height="52" rx="9" fill={gold} />
         <rect x="30" y="31" width="100" height="52" rx="9" fill={cream} />
-        <rect x="49" y="31" height="53" width="54" fill={/sharpener/i.test(name) ? gold : coral} />
+        <rect x="49" y="31" height="53" width="54" fill={coral} />
         <circle cx="76" cy="56" r="10" fill={ink} />
       </g>
     );

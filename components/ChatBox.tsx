@@ -33,13 +33,6 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
     if (!busy) composer.current?.focus({ preventScroll: true });
   }, [messages, busy]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!inFlight.current) void send({ reset: true });
-    }, 10 * 60000);
-    return () => clearTimeout(timer);
-  }, [messages]);
-
   async function send(body: Record<string, unknown>, label?: string) {
     if (inFlight.current) return;
     inFlight.current = true;
@@ -143,7 +136,12 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
               )}
               <div className="message-content">
                 <span className="sr-only">{message.role === "user" ? "You: " : "Library: "}</span>
-                <p dir="auto">{message.text}</p>
+                <p
+                  dir={/[\u0600-\u06ff]/.test(message.text) ? "rtl" : "auto"}
+                  lang={/[\u0600-\u06ff]/.test(message.text) ? "ar" : "en"}
+                >
+                  {message.text}
+                </p>
                 {message.products
                   ?.filter((p) => p.stock > 0)
                   .map((p) => (
@@ -201,6 +199,7 @@ export default function ChatBox({ onSelectBook }: { onSelectBook?: (book: Book) 
           </label>
           <textarea
             id="question"
+            dir="auto"
             ref={composer}
             rows={2}
             value={input}

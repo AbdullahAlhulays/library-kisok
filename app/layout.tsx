@@ -1,3 +1,4 @@
+import KioskSession from "@/components/KioskSession";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./library.css";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><KioskSession />{children}</body>
     </html>
   );
 }

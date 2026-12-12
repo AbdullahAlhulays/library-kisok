@@ -22,6 +22,13 @@ export function emptyContext(): ConversationContext {
   return { history: [], results: [] };
 }
 
+export async function forgetConversation() {
+  const jar = await cookies();
+  const token = jar.get("kiosk_session")?.value;
+  if (token) conversations.delete(token);
+  jar.set("kiosk_session","",{...cookieOptions,maxAge:0});
+}
+
 export async function conversation(reset = false): Promise<Conversation> {
   const jar = await cookies();
   for (const [key, item] of conversations)
@@ -35,11 +42,11 @@ export async function conversation(reset = false): Promise<Conversation> {
   if (!token || !conversations.has(token)) {
     if (conversations.size >= 2000) throw new HttpError(503, "Kiosk is busy. Please try later.");
     token = randomBytes(32).toString("hex");
-    conversations.set(token, { ...emptyContext(), expires: Date.now() + 15 * 60000 });
+    conversations.set(token, { ...emptyContext(), expires: Date.now() + 2 * 60000 });
   }
   const context = conversations.get(token)!;
-  context.expires = Date.now() + 15 * 60000;
-  jar.set("kiosk_session", token, { ...cookieOptions, maxAge: 15 * 60 });
+  context.expires = Date.now() + 2 * 60000;
+  jar.set("kiosk_session", token, { ...cookieOptions, maxAge: 2 * 60 });
   return context;
 }
 

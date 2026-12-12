@@ -9,7 +9,8 @@ import path from "node:path";
 import { migrate } from "./migrations";
 
 const directory = path.resolve(".cache/local-postgres");
-const port = 55433;
+const port = Number(process.env.KIOSK_LOCAL_PORT || 55433);
+if(!Number.isInteger(port) || port<1024 || port>65535) throw Error("Invalid KIOSK_LOCAL_PORT");
 const roleVariables = {
   kiosk_reader: "KIOSK_DATABASE_URL",
   kiosk_librarian: "LIBRARIAN_DATABASE_URL",
