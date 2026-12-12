@@ -16,6 +16,7 @@
     "test:catalog": "node --conditions=react-server --import tsx scripts/catalog-sweep.ts",
     "test:acceptance": "node --conditions=react-server --import tsx scripts/acceptance.ts",
     "test:history": "node --conditions=react-server --import tsx scripts/verify-e2e.ts --history",
+    "test:corrected": "node --conditions=react-server --import tsx scripts/verify-e2e.ts --offline --corrected",
     "test:e2e": "node --conditions=react-server --import tsx scripts/verify-e2e.ts",
     "test:seed": "node --conditions=react-server --import tsx --test tests/seed.test.ts"
   },

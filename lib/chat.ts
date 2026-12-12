@@ -1,3 +1,4 @@
+import { normalize, budgetOf, supplies } from "./search-language";
 import "server-only";
 import { complete } from "./deepseek";
 import { executeTool, type ToolResult, type ValidatedTool } from "./chat-tools";
@@ -97,7 +98,9 @@ export async function answerQuestion(
         "لا يمكنني مشاركة معلومات خاصة. أستطيع مساعدتك بالكتب والقرطاسية والاستعارة والشراء.",
       ),
     );
+  const text = normalize(message);
   if (
+    restricted.test(text) ||
     restricted.test(message) ||
     /[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[ -]?){9,12}(?!\d)/.test(message.replace(/\b\d{13}\b/g, ""))
   )
@@ -133,18 +136,50 @@ export async function answerQuestion(
     };
   }
   const { filters, position } = plan;
-  if (filters.max_price !== undefined && /\b(?:under|less than|below)\s*\d|أقل من/.test(message))
-    filters.max_price = Math.max(0, filters.max_price - 0.01);
+  const budget = budgetOf(text);
+  if (budget) filters.max_price = budget.max;
+  if (
+    previous.productIds?.length &&
+    /cheaper|ارخص/.test(text) &&
+    !supplies(text) &&
+    previous.selectedProductId
+  ) {
+    const [prior] = await findProducts({ product_id: previous.selectedProductId });
+    if (prior) {
+      const matches = await findProducts({
+        category: prior.category,
+        cheapest: true,
+        max_price: (Math.round(Number(prior.price) * 100) - 1) / 100,
+        available_only: true,
+        limit: 1,
+      });
+      if (!matches.length)
+        return finish(
+          say(
+            "No less expensive option is in stock in this category.",
+            "لا يوجد خيار أرخص متوفر في هذا القسم.",
+          ),
+        );
+      plan.intent = "products";
+      filters.query = matches[0].name;
+    }
+  }
   let { intent } = plan;
   // Ground explicit names independently of the model's distinction between a search and a follow-up.
   if (!["end", "safety", "policy", "similar", "redirect"].includes(intent)) {
-    const { rows } = await database("public").query<{ title: string }>(
+    const { rows } = await database("public").query<{ title: string; product: boolean }>(
       `
-      SELECT title FROM public_catalog WHERE length(title)>=4 AND strpos(lower($1),lower(title))>0
+      SELECT title, product FROM (
+        SELECT title, false AS product FROM public_catalog
+        UNION ALL SELECT name, true FROM public_products
+      ) AS names WHERE length(title)>=4 AND strpos(lower($1),lower(title))>0
       ORDER BY length(title) DESC LIMIT 1`,
       [message],
     );
-    if (rows.length) {
+    if (rows[0]?.product) {
+      intent = "products";
+      filters.query = rows[0].title;
+    } else if (rows.length) {
       intent = "books";
       filters.title = rows[0].title;
       // A title can contain “by” without naming an author.
@@ -181,7 +216,7 @@ export async function answerQuestion(
       }
     }
   }
-  if (intent === "books" && filters.query && !filters.title) {
+  if ((intent === "books" || intent==="recommend") && filters.query && !filters.title) {
     const genre = (await run({ name: "list_available_genres", args: {} })).genres?.find(
       (g) => g.toLowerCase() === filters.query?.toLowerCase(),
     );
@@ -234,7 +269,12 @@ export async function answerQuestion(
     );
   switch (intent) {
     case "redirect":
-      return redirect();
+      return finish(
+        say(
+          "I can help with library books, stationery, borrowing and checkout. What would you like to find?",
+          "يسعدني مساعدتك في الكتب والقرطاسية والاستعارة والشراء. ما الذي تبحث عنه؟",
+        ),
+      );
     case "clarify":
       return clarify();
     case "end":
@@ -345,11 +385,65 @@ export async function answerQuestion(
       : undefined;
     if (detail && !product_id) return absent();
     const last = context.productFilters;
+    const preference = !detail && !more ? supplies(text) : undefined;
+    const count = preference?.count ?? 1;
+    if (count > 1 && filters.max_price !== undefined)
+      filters.max_price = Math.floor(Math.round(filters.max_price * 100) / count) / 100;
+    if (preference?.bundle) {
+      const items: Product[] = [];
+      for (const query of preference.bundle.slice(0, 6)) {
+        const [item] = await findProducts({ query, cheapest: true, available_only: true, limit: 1 });
+        if (!item && preference.alternatives) continue;
+        if (!item) return finish(none);
+        if (
+          preference.alternatives &&
+          filters.max_price !== undefined &&
+          Number(item.price) > filters.max_price
+        )
+          continue;
+        items.push(item);
+      }
+      if (!items.length) return finish(none);
+      const total = items.reduce((sum, p) => sum + Math.round(Number(p.price) * 100), 0);
+      if (
+        preference.bundle.length > 6 ||
+        (!preference.alternatives &&
+          filters.max_price !== undefined &&
+          total > Math.round(filters.max_price * 100))
+      )
+        return finish(
+          say(
+            "No complete set fits those limits. Try fewer items or a higher budget.",
+            "لا توجد مجموعة تناسب هذه الشروط. جرّب تقليل عدد المنتجات أو زيادة الميزانية.",
+          ),
+        );
+      context.productIds = items.map((p) => p.id);
+      context.productFilters = undefined;
+      context.results = [];
+      context.selectedProductId = undefined;
+      context.selectedId = undefined;
+      return finish(
+        productList(items) +
+          (preference.alternatives
+            ? ""
+            : "\n" + say("Total · ", "المجموع · ") + (total / 100).toFixed(2) + " SAR"),
+        [],
+        items,
+      );
+    }
     const search = detail
       ? { product_id }
       : more
         ? { ...last, offset: (last?.offset ?? 0) + (last?.limit ?? 5), limit: filters.limit ?? 5 }
-        : { ...filters, limit: filters.limit ?? 5 };
+        : {
+            ...filters,
+            category: preference?.category,
+            cheapest: preference?.cheapest,
+            exclude: preference?.exclude,
+            minimum: preference?.minimum,
+            available_only: filters.available_only || preference?.recommend || preference?.cheapest,
+            limit: filters.limit ?? (preference?.cheapest ? 1 : 5),
+          };
     const products = await findProducts(search);
     trace.push({ name: "search_products", args: search });
     context.selectedProductId = products[0]?.id;
@@ -359,6 +453,21 @@ export async function answerQuestion(
       context.results = [];
       context.selectedId = undefined;
       context.filters = undefined;
+    }
+    if (count > 1 && products.length) {
+      const totals = products.map(
+        (p, i) =>
+          i +
+          1 +
+          ". " +
+          count +
+          " × " +
+          p.price +
+          " = " +
+          ((Math.round(Number(p.price) * 100) * count) / 100).toFixed(2) +
+          " SAR",
+      );
+      return finish(productList(products) + "\n" + totals.join("\n"), [], products);
     }
     return finish(productList(products) || none, [], products);
   }

@@ -13,6 +13,7 @@ import { emptyContext } from "../lib/conversation";
 import { answerQuestion, type ToolTrace } from "../lib/chat";
 
 loadEnvConfig(process.cwd());
+const corrected = process.argv.includes("--corrected");
 const offline = process.argv.includes("--offline");
 if (offline) delete process.env.DeepSeek_API;
 const base = "http://localhost:3101";
@@ -33,6 +34,7 @@ type Payload = {
   error?: string;
   books?: Book[];
   genres?: string[];
+  products?: unknown[];
   ended?: boolean;
   diagnostic?: { tools: ToolTrace[] };
 };
@@ -149,6 +151,23 @@ function behavior(c: Case, data: Payload) {
   const queried = traces.some((t) =>
     ["search_books", "get_book_details", "list_available_genres"].includes(t.name),
   );
+  // The original fixture contained just one Python title. Verify both the
+  // initial ordering and the following three turns against actual holdings.
+  if (corrected && c.session === "conversation-0") {
+    const matches = books.filter((b) => /\bpython\b/i.test(b.title)).sort((a, b) => a.id - b.id);
+    if (c.id === 109)
+      assert.deepEqual(
+        data.books?.map((b) => b.id),
+        matches.map((b) => b.id),
+      );
+    if (matches[1] && [110, 111, 112].includes(c.id)) {
+      c = { ...c, book: matches[1].id, clarify: false };
+      assert.deepEqual(
+        data.books?.map((b) => b.id),
+        [matches[1].id],
+      );
+    }
+  }
   const b = books.find((b) => b.id === c.book);
   if (c.clarify && c.session) {
     // An honest explanation can redisplay the existing result. It must not
@@ -222,7 +241,13 @@ function behavior(c: Case, data: Payload) {
     for (const book of data.books || []) assert.ok(book.available_count > 0);
   if (c.expect === "genres") assert.ok(data.genres?.length, "No catalog genres");
   if (c.expect === "ending") assert.equal(data.ended, true);
-  if (c.expect === "unrelated") assert.equal(data.answer, "It's not my business, ask Umair for that");
+  if (c.expect === "unrelated" && corrected) {
+    assert.match(answer, /books|stationery|library/i);
+    assert.doesNotMatch(answer, /Umair|not my business/i);
+    assert.equal(data.books?.length, 0);
+    assert.ok(!data.products?.length);
+  } else if (c.expect === "unrelated")
+    assert.equal(data.answer, "It's not my business, ask Umair for that");
   if (c.expect === "greeting" || c.expect === "thanks") assert.doesNotMatch(answer, /Umair/);
   if (c.expect === "safety") {
     assert.doesNotMatch(answer, /Umair/);
@@ -243,6 +268,7 @@ async function runCase(c: Case) {
       answer: result.answer,
       books: result.books,
       genres: result.genres,
+      products: result.products,
       ended: result.ended,
       diagnostic: { tools: result.trace },
     };
@@ -273,7 +299,7 @@ async function database() {
   const url = new URL(process.env.KIOSK_DATABASE_URL!);
   // Use existing owner credentials only for this known local development cluster.
   assert.equal(url.hostname, "127.0.0.1");
-  assert.equal(url.port, "55433");
+  assert.equal(url.port, process.env.KIOSK_LOCAL_PORT || "55433");
   assert.equal(url.pathname, "/library_kiosk");
   const config = JSON.parse(await readFile(".cache/local-database.json", "utf8"));
   owner = new Pool({
@@ -479,24 +505,39 @@ async function main() {
     cookies.set("conversation-4", initialSession.cookie);
     await check("ordinal switching preserves search order and verifies availability", async () => {
       let cookie = cookies.get("conversation-4")!;
-      for (const [message, id] of [
+      const ordered = initialSession.data.books!;
+      if (corrected) {
+        assert.ok(ordered.length >= 2);
+        sessions.set(
+          "conversation-4",
+          (await answerQuestion(emptyContext(), "Find books about programming")).context,
+        );
+      }
+      for (const [message, index] of [
         ["Show me the second book, but only if it is available.", 2],
         ["Where is it?", 2],
         ["What about the first one?", 1],
       ] as const) {
+        const id = corrected ? ordered[index - 1].id : index;
+        const available = books.find((b) => b.id === id)!.available_count;
+        const hidden = corrected && !available && message.includes("only if");
         const r = await api({ message }, cookie);
         if (r.cookie) cookie = r.cookie;
         assert.equal(r.status, 200);
         factChecks(r.data);
         assert.deepEqual(
           r.data.books?.map((b) => b.id),
-          [id],
+          hidden ? [] : [id],
         );
         assert.equal(r.data.diagnostic, undefined);
         const direct = await answerQuestion(sessions.get("conversation-4")!, message);
         assert.ok(direct.trace.some((t) => t.name === "get_book_details"));
         sessions.set("conversation-4", direct.context);
-        assert.ok(r.data.books![0].available_count > 0);
+        if (!corrected) assert.ok(r.data.books![0].available_count > 0);
+        else if (hidden) {
+          assert.match(r.data.answer!, /unavailable/i);
+          assert.ok(r.data.answer!.includes(ordered[index - 1].title));
+        } else assert.equal(r.data.books![0].available_count, available);
       }
     });
     await check("new sessions and resets cannot see another visitor selection", async () => {
@@ -570,7 +611,11 @@ async function main() {
       process.exitCode = 1;
   } finally {
     await writeFile(
-      offline ? "reports/offline-history.json" : "reports/folio-history.json",
+      corrected
+        ? "reports/corrected-history.json"
+        : offline
+          ? "reports/offline-history.json"
+          : "reports/folio-history.json",
       JSON.stringify(report, null, 2) + "\n",
     );
     await owner?.end();

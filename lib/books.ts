@@ -18,8 +18,7 @@ export type CatalogSearch = {
   max_price?: number;
 };
 
-// Conditions are ANDed. Trigrams tolerate catalog spelling errors only;
-// all language understanding belongs to DeepSeek.
+// All filters intersect. Trigrams allow approximate matches for misspellings.
 export async function findBooks(filters: CatalogSearch): Promise<Book[]> {
   const values: unknown[] = [];
   const param = (value: unknown) => {
