@@ -6,15 +6,20 @@ import { HttpError } from "./http";
 import type { CatalogSearch } from "./books";
 
 export type ConversationContext = {
-  history: { role: "user" | "assistant"; content: string; }[];
-  results: { id: number; title: string; }[];
+  history: { role: "user" | "assistant"; content: string }[];
+  results: { id: number; title: string }[];
   selectedId?: number;
   filters?: CatalogSearch;
+  productIds?: number[];
+  productFilters?: import("./products").ProductSearch;
+  countOffset?: number;
 };
-type Conversation = ConversationContext & { expires: number; busy?: boolean; };
-const state = globalThis as unknown as { chatConversations?: Map<string, Conversation>; };
+type Conversation = ConversationContext & { expires: number; busy?: boolean };
+const state = globalThis as unknown as { chatConversations?: Map<string, Conversation> };
 const conversations = (state.chatConversations ??= new Map<string, Conversation>());
-export function emptyContext(): ConversationContext { return { history: [], results: [] }; }
+export function emptyContext(): ConversationContext {
+  return { history: [], results: [] };
+}
 
 export async function conversation(reset = false): Promise<Conversation> {
   const jar = await cookies();
@@ -39,5 +44,6 @@ export async function conversation(reset = false): Promise<Conversation> {
 
 export function remember(context: ConversationContext, user: string, answer: string) {
   context.history.push({ role: "user", content: user }, { role: "assistant", content: answer });
-  while (context.history.length > 12 || context.history.reduce((n, m) => n + m.content.length, 0) > 6000) context.history.splice(0, 2);
+  while (context.history.length > 12 || context.history.reduce((n, m) => n + m.content.length, 0) > 6000)
+    context.history.splice(0, 2);
 }

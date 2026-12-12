@@ -1,3 +1,5 @@
+import { expireReservations } from "@/lib/db";
+import { rateLimit } from "@/lib/auth";
 import { conversation, remember } from "@/lib/conversation";
 import { answerQuestion } from "@/lib/chat";
 import { acquireChatBudget } from "@/lib/chat-rate-limit";
@@ -11,9 +13,15 @@ export async function POST(request: Request) {
   let acquired = false;
   try {
     sameOrigin(request);
+    await rateLimit("chat", 60, 60);
+    await expireReservations();
     const body = await jsonBody(request);
-    if (Object.keys(body).some(k => !["message", "selectedBookId", "reset"].includes(k)) ||
-      [body.message !== undefined, body.selectedBookId !== undefined, body.reset !== undefined].filter(Boolean).length !== 1)
+    if (
+      Object.keys(body).some((k) => !["message", "selectedBookId", "reset"].includes(k)) ||
+      [body.message !== undefined, body.selectedBookId !== undefined, body.reset !== undefined].filter(
+        Boolean,
+      ).length !== 1
+    )
       throw new HttpError(400, "Send one question, book selection, or reset.");
     release = acquireChatBudget();
     if (body.reset === true) {
@@ -26,7 +34,8 @@ export async function POST(request: Request) {
     acquired = true;
     if (body.selectedBookId !== undefined) {
       const id = positiveId(body.selectedBookId);
-      if (!context.results.some(book => book.id === id) && context.selectedId !== id) throw new HttpError(400, "Select a book from your current results.");
+      if (!context.results.some((book) => book.id === id) && context.selectedId !== id)
+        throw new HttpError(400, "Select a book from your current results.");
       const book = await getBook(id);
       if (!book) throw new HttpError(404, "Book not found.");
       context.selectedId = id;
@@ -34,20 +43,24 @@ export async function POST(request: Request) {
       remember(context, `Selected book ID ${id}: ${book.title}`, answer);
       return Response.json({ answer, books: [book] });
     }
-    if (typeof body.message !== "string" || !body.message.trim() || body.message.length > 500) throw new HttpError(400, "Enter a question of 1–500 characters.");
+    if (typeof body.message !== "string" || !body.message.trim() || body.message.length > 500)
+      throw new HttpError(400, "Enter a question of 1–500 characters.");
     const result = await answerQuestion(context, body.message.trim());
     if (result.ended) {
       context.busy = false;
       await conversation(true);
-    }
-    else Object.assign(context, result.context);
-    const diagnostic = process.env.NODE_ENV === "development" && process.env.KIOSK_TEST_DIAGNOSTICS === "1"
-      ? { diagnostic: { tools: result.trace } } : {};
+    } else Object.assign(context, result.context);
     return Response.json({
-      answer: result.answer, books: result.books,
+      products: result.products,
+      answer: result.answer,
+      books: result.books,
       ...("genres" in result ? { genres: result.genres } : {}),
-      ...("ended" in result ? { ended: true } : {}), ...diagnostic
+      ...("ended" in result ? { ended: true } : {}),
     });
-  } catch (error) { return fail(error); }
-  finally { if (context && acquired) context.busy = false; release?.(); }
+  } catch (error) {
+    return fail(error);
+  } finally {
+    if (context && acquired) context.busy = false;
+    release?.();
+  }
 }
