@@ -1,5 +1,7 @@
 # Folio Dune
 
+[Live demo](https://library-kiosk-eight.vercel.app)
+
 Folio Dune is a fictional library and stationery counter built as a freelance portfolio project. A visitor can explore a 360° room, search the catalog, ask a question in Arabic or English, borrow or reserve a copy, or make a simulated purchase. The staff desk handles circulation and inventory. No real payment is taken.
 
 ![Folio Dune reading room](docs/kiosk.png)
